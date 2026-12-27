@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{26,54,79}
+\definecolor{accent}{RGB}{0,101,98}
+\definecolor{muted}{RGB}{73,88,103}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\heading}[2]{\par\noindent{\color{ink}\sffamily\Large\bfseries #1\quad #2}\par\nobreak\medskip}
+\newcommand{\result}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\quad}
+\newcommand{\arx}[1]{\texttt{arXiv:#1}}
+\newcommand{\proofend}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+
+\markright{\normalfont\small\sffamily\color{muted}DECIMAL PRIME SUFFIXES\quad / \quad KIM \quad / \quad 2026}
+\raggedbottom
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\clm}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\refline}[2]{\par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{{\color{accent}\textbf{[#1]}}}#2\par}
+\newcommand{\stitle}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont #1\par}}
+\newcommand{\orcid}{\texttt{0009-0008-3220-5541}}
+\newcommand{\leanid}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\apphead}[1]{\par\noindent{\color{ink}\sffamily\Large\bfseries #1}\par\nobreak\medskip}
+\begin{document}
+\thispagestyle{empty}
+
+{\small\sffamily\color{accent}\bfseries NUMBER THEORY \quad / \quad REVIEW CANDIDATE \hfill 28 DECEMBER 2026}\par
+\medskip
+\stitle{Subexponential growth for decimal\\prime suffixes with zeros allowed}
+\smallskip
+{\sffamily\large\bfseries Jaesik Kim}\qquad{\small\color{muted}ORCID \orcid}\par
+\medskip\hrule\smallskip
+{\small\color{muted}AI-assisted research. Theorem 1 is proved in Lean 4. Appendix A describes the formal proof.}\par
+\smallhead{Abstract}
+Let $P(n)$ count positive $n$-digit integers whose nonempty decimal suffixes, including the whole number, are prime when read as integers. For instance, $103$ qualifies because $03$ has value $3$. We prove $\log(1+P(n))=o(n)$, ruling out exponential growth while leaving infinitude open. More generally, take any set of primes coprime to $10$ whose reciprocals have divergent sum. Along every nested exhaustion by nonempty finite subsets, the spectral radii of the associated digit graphs are nonincreasing and tend to one. The proof combines a missing-block entropy estimate, concentration of integer sums, a large sieve bound and a count of first visits.
+
+\heading{1}{Residue graphs and the result}
+Let $\A$ be a set of primes other than $2$ and $5$. For a nonempty finite $S\subseteq\A$ put $M_S=\prod_{p\in S}p$. At each unit $x\bmod M_S$, draw one edge per digit $d\in\{0,\ldots,9\}$ with unit target
+\[
+ x_d=(x+d)/10\pmod {M_S}.
+\]
+Division means multiplication by the modular inverse. Count parallel edges with their digit multiplicities. Prepending $d$ to a suffix of width $i$ and value $u$ updates $x=10^{-i}u$ by this rule, even when $d=0$. Let $K_S$ be the adjacency matrix, with rows indexed by sources, and $\lambda_S$ its spectral radius.
+
+\result{Theorem 1.}Suppose $\sum_{p\in\A}1/p=\infty$. For every sequence $\varnothing\ne S_1\subseteq S_2\subseteq\cdots$ of finite sets with union $\A$, the radii $\lambda_{S_m}$ are nonincreasing and converge to one. Consequently, for every $\eps>0$ there is a finite $C_\eps>0$ such that
+\[
+ P(n)\le C_\eps(1+\eps)^n\qquad(n\ge1).
+\]
+The maximum number of length-$j$ paths from a vertex cannot increase upon adding primes. Project a path to the smaller modulus and retain its digits. For fixed initial vertex and digits the path is unique. Taking $j$th roots and using the spectral radius formula gives monotonicity. In fact $\lambda_S>1$. At vertex $1$, the all-zero word of length $r=\operatorname{ord}_{M_S}(10)$ is a loop and the digit $9$ fixes $1$. Concatenating the all-zero and all-nine words of length $r$ in arbitrary order gives $\lambda_S\ge2^{1/r}$.
+
+For example, Theorem 1 gives $P(n)\le C_{0.01}(1.01)^n$. The constant is unspecified. Each finite sieve has growth strictly above one, yet the rates along every such exhaustion tend to one.
+\newpage
+\apphead{Background and outline}
+\smallhead{What is counted}
+These integers form OEIS A033664 [1]. In the notation of G\'omez-P\'erez and Shparlinski [2, preprint, p.~2], $P(n)=P_{10}(n)$. The last digit added must be nonzero, and every intermediate value must be prime. Their Theorem 3.2 states $P_{10}(n)\ll6^n$. In Section 5 (p.~11) they predict exponential growth and estimate $\rho_{10}=\limsup P(n)^{1/n}$ at about $2.25$. Theorem 1 rules out $\rho_{10}>1$. Infinitude remains open here.
+
+Width and value must be tracked separately. For instance, $03$ is a valid suffix of width two but contributes nothing to $P(2)$. See Kim [3, Section 4] for the padding issue in the induction in [2]. A finite matrix estimate in [3] gives $P(n)\le4(4.5397)^{n-1}$. Our proof is independent of that estimate.
+
+\smallhead{Counting truncations and counting integers}
+Kuperberg and Lal\'in [9, Definition 1.1] count prime truncations only at nonzero leading digits. Let $M_n$ be the maximum of their statistic over $n$-digit decimal integers. For each integer counted by $P(n)$ the statistic equals its number of nonzero digits. Hence
+\[
+ P(n)\le\sum_{j=0}^{M_n}\binom nj 9^j .
+\]
+For $M_n\ge1$ this is at most $(M_n+1)(9en/M_n)^{M_n}$ by the binomial bound and monotonicity of $x\log(9en/x)$ on $(0,n]$. Thus $M_n=o(n)$ would suffice. The scale $n/\log n$ in [9, Expected Fact 4.2] is heuristic. Our argument neither assumes nor proves such a maximum bound. Their Theorem 1.13 fixes the length and lets the base grow under GRH. Cazzani studies the variance and a strong law for random digits [10] and compares zero-free left truncation with right truncation for growing bases [11].
+
+\smallhead{Graphs and related methods}
+For units $x,y$, the rule $y=(x+d)/10$ is equivalent to $-x=10(-y)+d$. For $M_S\ge10$, negating vertices and reversing edges gives Stephan's graph [4, Definition 4.1] with the full decimal alphabet. We study the limit over growing prime sets, including sparse ones.
+
+The common sampling schedule and information cost of avoiding zero for walks on Gaussian primes [5, Sections 5--8] provide a methodological precedent. Here the digit update specifies the forbidden residues. We use a gap between two words, a product comparison and the cost of first visits. No Gaussian prime theorem is needed.
+
+\smallhead{How the proof fits together}
+A limiting radius above one yields a positive-entropy process (Section 2). A hidden block forces many surviving offsets at scales chosen using reciprocal divergence (Section 3). Sections 4--6 smooth integer sums and bound Fourier averages. Relative entropy transfers these bounds to dependent digits (Section 7), forcing too many first visits (Section 8). Section 9 returns to prime suffixes.
+
+For related work on entropy and convolution norms see [6, 7]. The companion paper [8] extends the smoothing argument to arbitrary bases and exponents below one. We give the proof needed here in full. All logarithms are natural unless indicated otherwise.
+
+\newpage
+\heading{2}{Why an ergodic counterexample would exist}
+Fix an exhaustion as in Theorem 1. Suppose the limiting radius $\lambda_*$ exceeds one. All processes below have two-sided time. A word $D_0,\dots,D_{w-1}$ is admissible for a prime $p\ne 2,5$ if some choice of $Y_0\bmod p$ avoids zero at all times $0,\ldots,w$ under
+\[
+  10Y_{t+1}=Y_t+D_t\pmod p . \tag{1}
+\]
+Each step for a given digit is a bijection on the full residue ring. Its restriction to surviving initial states is injective. Write $U_{u,j}=\sum_{i=0}^{j-1}10^iD_{u+i}$, with $U_{u,0}=0$. Then $10^jY_{u+j}=Y_u+U_{u,j}\pmod p$. Thus the excluded initial residues are precisely $-U_{0,i}\bmod p$ for $0\le i\le w$.
+
+\smallhead{A stationary law with positive entropy}
+In each graph restrict to a strongly connected component with radius $\lambda_S$. With a positive right Perron vector $v$ on this component, choose each internal digit with probability $v(x_d)/(\lambda_Sv(x))$ and start in stationarity. Given the initial vertex, each feasible length-$j$ word has probability $v(x_j)/(\lambda_S^j v(x_0))$ by telescoping, since its trajectory is unique. By stationarity, averaging over the starting vertex cancels the two $\log v$ terms. Thus the conditional entropy of $j$ digits given the initial vertex is $j\log\lambda_S$. The unconditional entropy $H_j$ is at least this large.
+
+The space of digit sequences is compact in the product topology. Take a weakly convergent subsequence of stationary laws. All fixed block entropies are continuous. The limit is stationary with entropy rate at least $\log\lambda_*$, since that rate is $\inf_{j\ge1}H_j/j$. For each fixed $p\in\A$ and window, admissibility is a finite union of cylinder events, hence clopen, and eventually holds almost surely. There are countably many primes, starting times and lengths, so all the requirements hold simultaneously almost surely.
+
+\smallhead{Selecting one ergodic law}
+The set of stationary laws satisfying these constraints is compact and convex. Entropy rate is upper semicontinuous by the infimum formula. It is affine on binary mixtures because revealing the mixture label changes any block entropy by at most $\log 2$. Maximize entropy rate on this set. Among the maximizers, successively maximize the probabilities of an enumeration of all finite cylinders, retaining all maximizers at each step.
+
+Each step gives a nonempty compact face, meaning that if a nontrivial mixture is retained then both its components in the original set are retained. The nested intersection is a singleton because cylinder probabilities determine the law. If an invariant event had probability strictly between zero and one, conditioning on it and on its complement would yield distinct stationary admissible laws, both in that singleton. This is impossible. Fix the resulting ergodic process with entropy rate $h>0$. Appendix A gives a second construction, starting with uniform path measures.
+\newpage
+\heading{3}{Choosing scales for a sparse set of primes}
+Write $H_w$ for the entropy of $w$ consecutive digits, with $H_0=0$. The increments $H_{w+1}-H_w$ decrease to $h$ by conditioning and stationarity. The mutual information of adjacent $w$-blocks is $I(w)=2H_w-H_{2w}$. Telescoping gives
+\[
+ \sum_{j\ge0}2^{-j}I(2^j)=2(H_1-h)<\infty .
+\]
+\smallhead{Choose the constants before taking a subsequence}
+Write $s=h/\log 10$, $\beta=s/8$, $c=s/32$ and $d=\PP(D_0\ne0)>0$. Fix $C>16/(c^2d)$. For all sufficiently large $j$ let
+\[
+ W_j=2^j,\qquad y_j=\frac{W_j}{C\log W_j},\qquad
+ X_j=\lfloor y_j\rfloor,\qquad N_j=|\A\cap[X_j,2X_j]|.
+\]
+Since $y_{j+1}-y_j\to\infty$ and $2y_j-y_{j+1}=2y_j/(j+1)\to\infty$, eventually $X_j<X_{j+1}\le2X_j$. Thus these intervals cover a tail. Put
+\[
+ a_j=I(W_j)/W_j,\qquad b_j=N_j/X_j.
+\]
+We have $\sum a_j<\infty$ but $\sum b_j=\infty$, since $b_j$ dominates the sum of the reciprocals of the selected primes in its interval. Removing indices with $b_j<j^{-2}$ leaves a divergent sum. Along the remaining indices $\liminf a_j/b_j=0$, as any eventual positive lower bound would make $\sum a_j$ diverge. Pass to a subsequence with $a_j/b_j\to0$. It may depend on both $C$ and $\A$.
+
+Suppress $j$ and put $\pp=\A\cap[X,2X]$, $N=|\pp|$, $M=\prod_{p\in\pp}p$, $n=\lfloor\log_{10} M\rfloor$. Since $\log X\sim j\log 2$, we obtain
+\[
+ N\gg X/(\log X)^2,\quad
+ \frac{W}{X\log X}\to C,\quad
+ \frac{I(W)}{N\log X}=\frac{a_j}{b_j}\frac{W}{X\log X}\to0 .
+\]
+Also $\log M=N\log X+O(N)$, so $n\sim N\log X/\log 10$. These estimates will suffice throughout. The choice of scales uses no prime number theorem.
+
+\smallhead{An example with relative density zero}
+For every large $j$, choose $\lfloor 2^j/(j\log j)\rfloor$ primes from $[2^j,2^{j+1})$. The prime number theorem gives $\sim 2^j/(j\log 2)$ primes in this interval, enough for this example. The reciprocal sum diverges by comparison with $\sum 1/(j\log j)$. Yet any interval $[X,2X]$ meets at most two such dyadic ranges, giving $o(X/\log X)$ chosen primes there.
+
+\newpage
+\apphead{A necessary supply of surviving offsets}
+Let $m_p(w)$ count the initial residues surviving the digits $D_0,\ldots,D_{w-1}$ with the tests at times $0,\ldots,w$ included. By (1) this is also the number of surviving final residues. It decreases by at most one per step and stays positive almost surely.
+\smallhead{Recovering an unobserved word}
+Place an $n$-digit gap $G$ between two $W$-blocks $L_0,R_0$. By the entropy chain rule,
+\[
+ H(G\mid L_0,R_0)=H_{2W+n}-H(L_0,R_0)
+ \ge H_{2W+n}-2H_W\ge nh-I(W).
+\]
+Fix two flanking words of positive joint probability. For every possible gap and each $p\in\pp$, choose a surviving trajectory through the whole word. Let $a_p$ be its state after the left word and $b_p$ its state just before the right word. By (1), the gap value, first digit least significant, satisfies
+\[
+ U_{W,n}\equiv 10^n b_p-a_p \pmod p.
+\]
+The Chinese remainder theorem recovers this integer from the tuple of pairs because $0\le U_{W,n}<10^n\le M$. Its fixed width recovers the gap including all zero padding. Distinct gaps therefore have disjoint sets of witness tuples. For each prime the number of available pairs is bounded by the product of the two separate survival counts. Take logarithms and average over the two flanks. Stationarity gives
+\[
+ nh-I(W)\le 2\sum_{p\in\pp}\EE\log m_p(W). \tag{2}
+\]
+\smallhead{Many primes retain many candidates}
+Set $R=\lfloor X^\beta\rfloor$, $\mathcal T_w=\{p\in\pp:m_p(w)\ge R\}$, and $A_w=\{|\mathcal T_w|\ge cN\}$. For large $W$ on our subsequence,
+\[
+  \PP(A_w)\ge c,\qquad W/2\le w\le W. \tag{3}
+\]
+Indeed the lower limit of $\sum_p\EE\log m_p(W)/(N\log X)$ is at least $s/2$ by (2). If $\PP(A_W)<c$ then $\EE|\mathcal T_W|\le 2cN$. Using $m_p(W)\le 2X$ on $\mathcal T_W$ and $m_p(W)<R$ elsewhere gives an upper bound $\beta+2c+o(1)=3s/16+o(1)$ for this ratio. This is impossible for arbitrarily large $W$. Since the starting time is common, $A_W\subseteq A_w$ for $w\le W$.
+
+The process is now fixed. The constants for the block distributions below are chosen independently of $W$ before taking any further limits.
+
+\newpage
+\heading{4}{Smoothing a trimmed block distribution}
+\result{Lemma 2.}Let $\eta_l$ be the law of $U_l=\sum_{i=0}^{l-1}10^iD_i$. There are a fixed integer $k\ge1$ and sets $G_l$ with $\eta_l(G_l)>0$ and $\eta_l(G_l)\to1$ such that, with $\mu_l=\eta_l(\,\cdot\mid G_l)$, for all sufficiently large $l$,
+\[
+ \max_a\mu_l^{*k}(a)\le 10^{-3l/4}. \tag{4}
+\]
+Here $*$ denotes ordinary integer convolution. The digit process need only be stationary and ergodic with positive entropy.
+
+\smallhead{Proof. Variance along prefixes}
+Put $B_i=D_{-i}$ for $i\in\Z$, and let $\tau$ shift $B$ to the left. Write $Y=\sum_{i\ge1}10^{-i}B_i$ and $Y_l$ for its truncation. By stationarity, $10^lY_l$ has the law of $U_l$ since the digits in increasing place value are $D_{-l},\ldots,D_{-1}$. Reversal preserves stationarity, ergodicity and entropy rate. Write $\mathcal D_j=\sigma(B_i:i\le j)$ and $V=\Var(Y\mid\mathcal D_0)$.
+
+In fact $V>0$ almost surely. Let $A=\{V=0\}$. On $A$ we have $Y=\EE(Y\mid\mathcal D_0)$ almost surely, so the next tail $Y\circ\tau=10Y-B_1$ agrees there with a $\mathcal D_1$-measurable variable. As $A\in\mathcal D_1$, $V\circ\tau=0$ on $A$ by stationarity. Thus $A\subseteq \tau^{-1}A$ modulo null sets, with equal probabilities. Ergodicity forces probability zero or one.
+
+If $\PP(A)=1$, the past determines $Y$. Given the past, the integer formed by the first $l$ digits belongs to $[10^lY-1,10^lY]$, with at most two possibilities, including the ambiguity of decimal endpoints. Yet
+\[
+ H(B_1,\dots,B_l\mid\mathcal D_0)
+ =\lim_{m\to\infty}(H_{m+l}-H_m)=lh.
+\]
+The first equality follows from bounded martingale convergence of the conditional probabilities for the finitely many words. This contradicts the bound $\log 2$ for large $l$.
+
+\smallhead{Trimming a single block}
+Take $\epsilon=1/100$ and choose $v>0$ such that $V$ is below $2v$ with probability less than $\epsilon/4$. Define
+\[
+ V_{j,l}=\Var\left(\sum_{i=j+1}^l 10^{j-i} B_i\ \middle|\ B_1,\ldots,B_j\right).
+\]
+Keep words for which $V_{j,l}<v$ at most $\epsilon l$ times among $0\le j<l$. These are $G_l$, identified with the corresponding integers. Their mass tends to one. Use the full set for any initial $l$ with zero retained mass. For $V\circ\tau^j$ this follows at threshold $2v$ by ergodicity. By stationarity, restricting the past to $j$ digits gives the same mean absolute error $e_j$ as conditioning on $B_{1-j},\ldots,B_0$ at time zero. Bounded martingale convergence for the first two moments gives $e_j\to0$. Truncation then gives $\EE|V_{j,l}-V\circ\tau^j|\le e_j+4\cdot10^{j-l}$. The position-averaged error tends to zero in mean, so the fraction of positions with error at least $v$ tends to zero in probability.
+
+\newpage
+\heading{5}{A point concentration estimate}
+Choose a large fixed $b$, $T=10^b$ and a fixed $k\ge T^2$. Take $k$ independent copies under the \emph{untrimmed} law. Let $S$ be the sum of their $Y_l$ values, $\F_j$ all their first $j$ digits, $S_j=\EE(S\mid\F_j)$. For $j+b\le l$ the increment
+\[
+ D=\frac{S_{j+b}-S_j}{\sqrt{k}\,10^{-j}}
+\]
+is, given $\F_j$, a sum of independent centered terms. Indeed, the observed tuple of prefixes is a product event, and each term is a difference of conditional means of one normalized tail divided by $\sqrt k$. Its range has length at most $1/\sqrt k$. Hence $\EE(e^{tD}\mid\F_j)\le e^{t^2/8}$ by Hoeffding's lemma. Call a start good if at least half the copies have $V_{j,l}\ge v$. This is $\F_j$-measurable. After $b$ more digits each normalized tail has residual variance at most $T^{-2}$. If $R_i$ denotes the remaining tail of copy $i$ at $j$, rescaled to $[0,1]$, conditional total variance at good starts gives
+\[
+ \Var(D\mid\F_j)=\frac1k\sum_{i=1}^k\left(\Var(R_i\mid\F_j)
+ -\EE[\Var(R_i\mid\F_{j+b})\mid\F_j]\right)
+ \ge (v-T^{-2})/2\ge v/4 .
+\]
+
+Here every summand is nonnegative by conditional total variance, at least half are at least $v-T^{-2}$, and $T^{-2}\le v/2$ is imposed.
+
+On a good start every interval of length $2/T$ has conditional probability $O_v(1/T)$ for $D$. To see this, suppress the conditioning. For a summand $Z$ and an independent copy $Z'$, when $|t|\le T$ we have $|t(Z-Z')|\le1$. Use $\cos u\le1-u^2/4$ for $|u|\le1$ and $\EE[(Z-Z')^2]=2\Var(Z)$. Thus
+\[
+ |\EE e^{itZ}|^2=\EE\cos(t(Z-Z'))\le 1-t^2\Var(Z)/2.
+\]
+Multiplication bounds $|\EE e^{itD}|$ by $e^{-vt^2/16}$. The following kernel, with value $1$ at $u=0$, is nonnegative and bounded below by a positive constant on $|u|\le 1/T$.
+\[
+ \left(\frac{\sin(Tu/2)}{Tu/2}\right)^2
+ =T^{-1}\int_{-T}^{T}(1-|t|/T)e^{itu}\,dt .
+\]
+Taking expectations at $u=D-y$ gives $\sup_y\PP(|D-y|\le1/T)\ll T^{-1}\int_{-T}^T e^{-vt^2/16}\,dt\ll_v T^{-1}$.
+For fixed $x$ put $z=(S_j-x)/(\sqrt k\,10^{-j})$ and $Q_j=e^{-|z|}$. Then
+\[
+ Q_{j+b}/Q_j\le \exp\big(|D|-(T-1)|z+D|\big).
+\]
+The conditional expected ratio is bounded by an absolute constant. At a good start it is at most $C_v T^{-9/10}$, by H\"older with exponents $10$ and $10/9$. Indeed the first factor is bounded by the exponential moment, and the conditional expectation of $e^{-(10/9)(T-1)|z+D|}$ is $O_v(1/T)$ by summing strips of width $1/T$. Thus for sufficiently large fixed $b$ we may use the predictable upper factors $a_j=10^{-0.84b}$ at good starts and $10^{0.05b}$ elsewhere. Indeed choose $b$ so $C_v\le T^{0.06}$ and $2e^{1/8}\le T^{0.05}$ as well. Hoeffding's lemma gives $\EE(e^{|D|}\mid\F_j)\le 2e^{1/8}$. Fix $k$ after choosing $b$.
+
+\newpage
+\heading{6}{From block sums to residue estimates}
+For each fixed offset $r=0,\ldots,b-1$, take the complete steps starting at $r,r+b,\ldots$ and let $j_*$ be the last endpoint. Since $a_j$ is known at time $j$ and $Q_r\le1$, successive conditioning gives
+\[
+ \EE\left[ Q_{j_*}\big/\prod_j a_j\right]\le1 .
+\]
+When all copies belong to $G_l$, at most $k\epsilon l$ pairs of copies and starts have variance below $v$. Each bad start accounts for more than $k/2$ such pairs, so at most $2\epsilon l$ starts are bad. The complete starts over all offsets total $l-b+1$. For some offset the fraction of bad complete steps is at most $3\epsilon$ for large $l$. It covers $b\lfloor(l-r)/b\rfloor\ge l-2b$ positions, so its product is at most $10^{-(0.84-0.89\cdot3\epsilon)l+O(b)}$. If $S=x$, then $|S_{j_*}-x|\le k10^{-j_*}$, so $Q_{j_*}\ge e^{-\sqrt k}$. On this event at least one of the $b$ nonnegative ratios above is large. Their sum has expectation at most $b$, so apply Markov's inequality to the sum. This gives
+\[
+ \PP(S=x,\ \text{all copies retained})\le b e^{\sqrt k}10^{-0.8133l+O(b)} .
+\]
+Set $x=a/10^l$ and divide by $\eta_l(G_l)^k\to1$ to obtain (4). This argument never conditions on a future choice of offset.\proofend
+
+\smallhead{The large sieve step}
+For $j=2,4$ put $l_j=\lceil j\log_{10} X\rceil$, $\mathcal Q_2=\pp$ and $\mathcal Q_4=\{pp':p<p',\ p,p'\in\pp\}$. Write $e(t)=e^{2\pi it}$ and let
+\[
+ F_j(\xi)=\sum_u\mu_{l_j}(u)e(u\xi),\qquad
+ A_q=\sum_{\substack{1\le a<q\\(a,q)=1}}|F_j(a/q)|^{2k}\quad(q\in\mathcal Q_j).
+\]
+For a polynomial $F(\xi)=\sum_{0\le u<D}a_u e(u\xi)$ sampled at points separated by $0<\delta\le1$ on the circle, $\sum_\xi|F(\xi)|^2\le(\delta^{-1}+4\pi D)\sum_u|a_u|^2$. Average on disjoint arcs of length $\delta$ around the points and bound the variation by $\int 2|F||F'|$, then use Parseval. Apply this to $F_j^k$, of degree below $k10^{l_j}$, whose coefficient square sum satisfies $\sum_u(\mu_{l_j}^{*k}(u))^2\le\|\mu_{l_j}^{*k}\|_\infty$ by normalization. Apply (4). The reduced fractions have spacings at least $1/(4X^2)$ and $1/(16X^4)$ respectively. Hence
+\[
+ \sum_p A_p=O_k(X^{1/2}),\qquad \sum_{p<p'} A_{pp'}=O_k(X). \tag{5}
+\]
+Concatenate $2k$ independent blocks of law $\mu_{l_2}$ followed by $2k$ of law $\mu_{l_4}$, all independent. Let $U$ be the integer encoded by these $L=2k(l_2+l_4)$ digits, least significant first. For $q\in\mathcal Q_j$,
+\[
+ \sum_{\substack{1\le a<q\\(a,q)=1}}|\EE e(aU/q)|\le A_q. \tag{6}
+\]
+Retain the $2k$ factors of length $l_j$ and bound the others by one. Each power of ten permutes the units modulo $q$, so H\"older gives (6).
+
+\newpage
+\heading{7}{Returning to the dependent process}
+Fix the history $D_0,\ldots,D_{w-1}$, and write $U=U_{w,L}$. For $p\in\mathcal T_w$ let $T_p$ be the negatives of its surviving final offsets. Some surviving candidate is at zero at time $w+L$ exactly when $U\bmod p\in T_p$, allowing intermediate visits. Put
+\[
+ \rho_p=m_p(w)/p,\qquad J_p=\ind_{\{U\bmod p\in T_p\}},
+ \qquad Z_w=\sum_{p\in\mathcal T_w}J_p/\rho_p,\qquad m=|\mathcal T_w|.
+\]
+Under the independent trimmed law of Section 6, Fourier inversion gives
+\begin{align*}
+ |\EE J_p-\rho_p|&\le \rho_p A_p,\\
+ |\EE J_pJ_{p'}-\rho_p\rho_{p'}|&\le\rho_p\rho_{p'}(A_p+A_{p'}+A_{pp'})\qquad(p\ne p').
+\end{align*}
+Indeed a normalized Fourier coefficient of an indicator is bounded in modulus by its density. For a pair, CRT gives density $\rho_p\rho_{p'}$ and nonzero frequencies reduce to denominators $p,p'$ or $pp'$. On $A_w$, $m\ge cN$ and $\rho_p\ge R/(2X)$. For $B_p=J_p/\rho_p-1$, these estimates give
+\begin{align*}
+ \EE B_p^2&\le (1+A_p)/\rho_p+1,\\
+ |\EE B_p B_{p'}|&\le 2A_p+2A_{p'}+A_{pp'}\quad(p\ne p').
+\end{align*}
+Summing yields
+\[
+ \frac{\EE[(Z_w-m)^2]}{m^2}
+ \ll_c\frac{X}{RN}\left(1+\frac{\sum_p A_p}{N}\right)
+       +\frac{\sum_p A_p}{N}+\frac{\sum_{p<p'}A_{pp'}}{N^2}.
+\]
+By (5) and $N\gg X/\log^2 X$ this is bounded up to a fixed factor by
+\[
+ \frac{\log^2 X}{R}\left(1+\frac{\log^2 X}{\sqrt X}\right)
+ +\frac{\log^2 X}{\sqrt X}+\frac{\log^4 X}{X}.
+\]
+This is $O(X^{-\delta})$ with $\delta=\min(\beta/2,1/4)>0$, uniformly over the histories in $A_w$. On $Z_w<cN/2$ we have $m-Z_w>m/2$, so this event has probability $O(X^{-\delta})$ for every such history.
+
+Let $\PP$ now denote the actual joint law on $w+L$ digits. Let $\QQ$ keep the history marginal and draw the $4k$ subsequent blocks independently, each with its original untrimmed marginal. Let $E$ be retention of all these blocks. By stationarity and a union bound, $\PP(E^c)\le2k\sum_{j=2,4}\eta_{l_j}(G_{l_j}^c)=o(1)$. Conditioning $\QQ$ on $E$ preserves its history law and gives independent trimmed block laws, since $E$ is a product event in the blocks. Thus for $B=A_w\cap\{Z_w<cN/2\}\cap E$ we have $\QQ(B)=O(X^{-\delta})$. Since the reference marginals are untrimmed,
+\begin{align*}
+ D_{\rm KL}(\PP\|\QQ)&=H_w+2kH_{l_2}+2kH_{l_4}-H_{w+L}\\
+ &\le 2k(H_{l_2}-hl_2)+2k(H_{l_4}-hl_4)=o(\log X).
+\end{align*}
+The binary bound $\PP(B)\log(1/\QQ(B))\le D_{\rm KL}(\PP\|\QQ)+\log 2$ gives $\PP(B)=o(1)$, with the case $\QQ(B)=0$ immediate by $\PP\ll\QQ$. Adding the discarded mass proves, uniformly for $W/2\le w\le W$,
+\[
+ \PP(A_w,\ Z_w<cN/2)=o(1). \tag{7}
+\]
+
+
+\newpage
+\heading{8}{The cost of a first visit}
+\smallhead{Averaging only at nonzero digits}
+Work on one infinite sample. Write $\operatorname{av}_w$ for the arithmetic mean over the integers $W/2\le w\le W$. For each such $w$ put $t=w+L$, $I_w=\ind_{\{D_{t-1}\ne0\}}$ and $B_W=\operatorname{av}_w I_w$. By stationarity $B_W$ has the law of the frequency of nonzero digits in the first $W/2+1$ positions. The ergodic theorem therefore gives $\EE|B_W-d|\to0$ even though the starting time varies.
+
+As $A_W\subseteq A_w$, the uniform estimate (7) yields
+\begin{align*}
+ \operatorname{av}_w\EE[I_wZ_w]
+ &\ge\frac{cN}{2}\left(\EE[\ind_{A_W} B_W]-o(1)\right)\\
+ &\ge\frac{cN}{2}\left(d\PP(A_W)-\EE|B_W-d|-o(1)\right)\\
+ &\ge (c^2d/2-o(1))N . \tag{8}
+\end{align*}
+No independence of $A_W$ and $B_W$ is required. The averaging also avoids any assumption about the rate at which long runs of zeros become rare.
+
+\smallhead{Visits repeated within the new block}
+At each time $t$ exactly one initial offset, namely $-U_{0,t}\bmod p$, reaches zero. A contribution to $I_w Z_w$ requires this offset to have survived through time $w$. If it already hit zero at some $w<u<t$, then $p\mid U_{u,t-u}$ by (1). For this fixed $u$ the integer is the same for all such primes. It is positive because $D_{t-1}\ne0$, and below $10^L$. Thus there are at most $L\log 10/\log X$ possible primes for each $u$. Their total weight, allowing overcounting, is at most
+\[
+ L^2\frac{\log 10}{\log X}\frac{2X}{R}
+ =O_k(X\log X/R)=O_k(N\log^3 X/R)=o(N).
+\]
+
+\smallhead{First visits}
+Otherwise $m_p(t)=m_p(t-1)-1$. The weight $p/m_p(w)$ is at most $p/m_p(t-1)$. As $w$ increases, $t=w+L$ never repeats. Every first visit uses a different positive value of the denominator $m_p(t-1)$ on the same sample. Hence the total weight per prime is at most $p\sum_{r=1}^p1/r$. Averaging and summing gives
+\[
+ \operatorname{av}_w\EE[I_wZ_w]\le
+ \frac{4XN(1+\log(2X))}{W}+o(N)=(4/C+o(1))N .
+\]
+This contradicts (8) by the choice of $C$. Thus $\lambda_*=1$.\proofend
+\newpage
+\heading{9}{Consequences and checks}
+\smallhead{Returning to actual primes}
+Apply the theorem on graphs, for instance to all primes except 2 and 5, using the divergence of the sum of prime reciprocals. Fix $\eps>0$. Choose a nonempty finite $S$ with $\lambda_S<1+\eps$. By the spectral radius formula the largest row sum of $K_S^j$ is at most $B_\eps(1+\eps)^j$ for a finite $B_\eps$ and all $j\ge0$. Set $Q=\max S$.
+
+Build a suffix from right to left. At the first width $i$ where the value exceeds $Q$, the preceding value is in $\{0,\ldots,Q\}$ and the new digit is nonzero. At fixed width the preceding value determines the preceding word including its zero padding. Thus there are at most $9(Q+1)$ choices at this crossing. Every subsequent prime suffix is larger than every tested prime and therefore follows an allowed path. At most $Q$ integers never cross. We obtain
+\[
+ P(n)\le Q+9(Q+1)B_\eps\sum_{i=1}^n(1+\eps)^{n-i}
+ \le C_\eps(1+\eps)^n .
+\]
+This completes Theorem 1.\proofend
+
+\smallhead{What the argument does and does not give}
+The same subexponential bound holds for the cumulative count up to a given width. Equivalently the number below a size cutoff $x$ is $x^{o(1)}$. Thus $\limsup P(n)^{1/n}\le1$. This limsup is zero if the family is finite and one if it is infinite. For every $x>1$ some finite initial segment of the primes other than $2,5$ has radius below $x$. This includes $x=4$, but gives neither the first such segment nor an explicit prefactor. We obtain no lower bound on the contribution of each prime.
+
+\smallhead{Relative decreases}
+When primes of $\A$ are added in increasing order, let $\lambda_m$ denote the radius after $m$ primes and $r_m=(\lambda_m-\lambda_{m+1})/(\lambda_m-1)$. For $m\ge1$, $0\le r_m<1$ and
+\[
+ \prod_{m=1}^a (1-r_m)=\frac{\lambda_{a+1}-1}{\lambda_1-1}\longrightarrow0 .
+\]
+Hence $\sum_m r_m$ diverges. Otherwise $r_m\le1/2$ eventually and $-\log(1-r_m)\le 2r_m$ there, contradicting the vanishing product. Conversely, $1-r_m\le e^{-r_m}$ gives the vanishing product from divergence. No lower bound of order $1/p$ for individual decreases follows.
+\newpage
+\apphead{Appendix A\quad Reading the formal proof}
+\smallhead{Statements and hypotheses}
+The Lean supplement proves both parts of Theorem 1. In \leanid{SuffixTheorem.lean}, the declaration \leanid{SuffixTheorem.graphs} takes a set of primes coprime to $10$ with unbounded partial sums of reciprocals and a nested, nonempty finite exhaustion. It proves monotonicity, strict inequality above one at each finite stage, and convergence to one. The matrix has unit vertices and counts digits with multiplicity. The link from path growth to its spectral radius is in \leanid{SieveRadius.lean}.
+
+The declaration \leanid{SuffixTheorem.explicit_main} expands the counting predicate. It counts the $x<10^n$ with $x\ge 10^{n-1}$ for which $x\bmod 10^j$ is prime for every $1\le j\le n$, and proves $\log(1+P(n))/n\to0$ without additional hypotheses. The bounds for each $\eps>0$ appear as \leanid{prime_suffix_bound} and \leanid{cumulative_bound} in the same namespace.
+
+\smallhead{Entropy from uniformly sampled paths}
+Here is the finite entropy estimate behind the formal construction in Section 2. For $N\ge1$, choose a starting vertex with maximal row sum in $K_S^N$. The set $\mathcal W$ of all length-$N$ paths from it satisfies $|\mathcal W|=\|K_S^N\|_\infty\ge\lambda_S^N$. Here the norm is the maximum row sum. Distinct paths have distinct digit words. Choose a word uniformly, pad with zeros outside the word and average the resulting law over shifts by $0,\ldots,N-1$. Let $p$ be the length-$\ell$ block distribution of this average. For every $\ell\ge1$,
+\[
+ \ell\log|\mathcal W|\ \le\ N H(p)+\ell^2\log 10.
+\]
+Indeed, for each $r=0,\ldots,\ell-1$, record the first $\ell$ digits and the blocks starting at $0\le j<N$ with $j\equiv r\bmod\ell$. These data determine the word. Use a uniform distribution on the first field and independent copies of $p$ for the remaining fields. The expected negative log probability of this code is at least $\log|\mathcal W|$ by the entropy inequality. Summing over $r$ charges each start once and gives the bound above.
+
+Thus $H(p)\ge\ell\log\lambda_*-\ell^2\log(10)/N$. As $N\to\infty$ along the exhaustion, weak limits of shift averages are stationary with entropy rate at least $\log\lambda_*$. Once a prime is included, any fixed admissibility test for it can fail only on a vanishing fraction of boundary shifts.
+
+The formal proof in \leanid{LongPaths.lean} needs only a row with more than $(1+1/b)^N$ paths for one fixed integer $b\ge1$. Taking $1+1/b<\lambda_*$ supplies such rows and gives the positive entropy floor $\log(1+1/b)$. See \leanid{AveragedEntropy.lean} and \leanid{StationarySource.lean} for the estimate and limit, and \leanid{ExtremeSource.lean} for the ergodic maximizer.
+
+\smallhead{Common experiments and numerical choices}
+\leanid{DigitReversal.lemma_two} proves (4). Lean uses a discrete Fourier kernel, different trimming and a coarser repeat count. For a positive lower bound $r$ on normalized block entropies (in nats), \leanid{ActualProcess.lean} sets $c=\min(1/32,r/(32\log 10))$ and $C=32/(c^2d)$. Section 7 needs only a positive decay exponent, and $c$ suffices. The declarations \leanid{Assembly.build_arrays} and \leanid{Assembly.assembly} construct the probability tables at common scales and discharge the assembly condition. Neither extraction nor assembly is a hypothesis of the final count.
+
+\newpage
+
+\apphead{References and research record}
+\small
+\refline{1}{OEIS Foundation Inc., \textit{The On-Line Encyclopedia of Integer Sequences}, A033664, Every suffix is prime. \texttt{oeis.org/A033664}.}
+\refline{2}{D. G\'omez-P\'erez and I. E. Shparlinski, Arithmetic properties of integers in chains and reflections of $g$-ary expansions. \textit{Experimental Mathematics} \textbf{27} (2018), 184--192. \arx{1609.05950v1}. DOI \texttt{10.1080/10586458.2016.1239146}.}
+\refline{3}{J. Kim, Counting decimal left-truncatable primes with zero digits allowed. alphaXiv v2 (2026). DOI \texttt{10.83249/ysz6-nk09}. \texttt{github.com/oathis/decimal-suffixes}, tag \texttt{v1.0.1}.}
+\refline{4}{R. Stephan, On the composites among $[\xi 7^n]$. Preprint, 15 August 2026.\newline DOI \texttt{10.13140/RG.2.2.11044.03201}.}
+\refline{5}{OpenAI, Bounded-Step Walks on Gaussian Primes. Preprint, 26 September 2026.\newline \texttt{github.com/openai/math}, preprints collection.}
+\refline{6}{E. Lindenstrauss, D. Meiri and Y. Peres, Entropy of convolutions on the circle. \textit{Annals of Mathematics} \textbf{149} (1999), 871--904. DOI \texttt{10.2307/121075}.}
+\refline{7}{P. Shmerkin, On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions. \textit{Annals of Mathematics} \textbf{189} (2019), 319--391. \arx{1609.07802}.}
+
+\refline{8}{J. Kim, Lower dimension of convolution powers of invariant measures on the circle. Companion manuscript (2026).}
+\refline{9}{V. Kuperberg and M. Lal\'in, Distributions of left prime truncations. \arx{2603.08451v2} (22 December 2026).}
+\refline{10}{D. Cazzani, Variance and a strong law for prime suffixes in a fixed base. Preprint, 15 December 2026. \texttt{alphaXiv:2612.prime-suffix-variance-strong-law}.}
+\refline{11}{D. Cazzani, A single-crossing law for left and right truncatable primes. Preprint, 15 December 2026. \texttt{alphaXiv:2612.single-crossing-truncatable-primes}.}
+\normalsize
+\smallhead{Human contribution and use of AI}
+Jaesik Kim posed the question with zeros allowed, set the research and verification goals, sought a general bound beyond finite calculations, and coordinated reviews. OpenAI ChatGPT and Codex, including AI agents, developed the arguments and proofs, searched the literature, performed calculations, and wrote and revised the manuscript, Lean proofs and verification scripts. Kim supplied separate ChatGPT and Google Gemini reviews. They prompted further checks, including the sparse-prime argument in Section 3. No independent human peer review is claimed.
+
+\smallhead{Formal verification}
+The supplement proves both conclusions of Theorem 1 and Lemma 2 in Lean 4. Appendix A identifies the declarations, hypotheses and differences from the proofs printed here. The checks do not cover the literature comparisons, the binomial observation on page 2 or the example using the prime number theorem. We make no priority claim.
+
+\smallhead{Availability}
+The source, verification scripts and build instructions accompany this draft. The text is licensed under CC BY 4.0 to the extent of the author's rights. The software is licensed under MIT.
+\end{document}

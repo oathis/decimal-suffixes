@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{26,54,79}
+\definecolor{accent}{RGB}{0,101,98}
+\definecolor{muted}{RGB}{73,88,103}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\heading}[2]{\par\noindent{\color{ink}\sffamily\Large\bfseries #1\quad #2}\par\nobreak\medskip}
+\newcommand{\result}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\quad}
+\newcommand{\arx}[1]{\texttt{arXiv:#1}}
+\newcommand{\proofend}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+
+\markright{\normalfont\small\sffamily\color{muted}CONVOLUTION POWERS\quad / \quad KIM \quad / \quad 2026}
+\raggedbottom
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\clm}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\refline}[2]{\par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{{\color{accent}\textbf{[#1]}}}#2\par}
+\newcommand{\stitle}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont #1\par}}
+\newcommand{\orcid}{\texttt{0009-0008-3220-5541}}
+\newcommand{\leanid}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\apphead}[1]{\par\noindent{\color{ink}\sffamily\Large\bfseries #1}\par\nobreak\medskip}
+\begin{document}
+\thispagestyle{empty}
+
+{\small\sffamily\color{accent}\bfseries ERGODIC THEORY \quad / \quad REVIEW CANDIDATE \hfill 28 DECEMBER 2026}\par
+\medskip
+\stitle{Lower dimension of convolution powers\\of invariant measures on the circle}
+\smallskip
+{\sffamily\large\bfseries Jaesik Kim}\qquad{\small\color{muted}ORCID \orcid}\par
+\medskip\hrule\smallskip
+
+{\small\color{muted}AI-assisted research. The main theorem is proved in Lean 4. See Appendix A and the research record.}\par
+\smallhead{Abstract}
+Let $a\ge2$ be an integer. For an ergodic invariant probability of positive entropy under multiplication by $a$ on the circle, the lower Hausdorff dimensions of its convolution powers tend to one. This answers question 2 in Section 10 of Lindenstrauss, Meiri and Peres [1] affirmatively. One proof makes the entropy convergence in [1, Theorem 1.8] uniform over full-entropy joinings with prescribed marginals. A second proof uses concentration of sums of independent digit blocks. Neither proof requires weak mixing.
+
+\heading{1}{Question and notation}
+Fix an integer $a\ge2$, let $\mathbb T=\mathbb R/\mathbb Z$, and put $T(x)=ax\bmod1$. Entropies use natural logarithms. Let $\nu$ be a $T$-invariant ergodic probability with entropy $h=h_\nu(T)>0$. Write $\nu^{*m}$ for the law on $\mathbb T$ of a sum of $m$ independent $\nu$-distributed points. For a Borel probability $\sigma$ let
+\[
+ \underline{\dim}\,\sigma=\inf\{\dim_H E:E\text{ Borel},\;\sigma(E)>0\}.
+\]
+\result{Theorem.} $\displaystyle\lim_{m\to\infty}\underline{\dim}\,(\nu^{*m})=1$.
+
+The question is Lindenstrauss, Meiri and Peres [1, Section 10, question 2, p. 900]. The two proofs in the main text use their Theorem 9.1 and (30). Appendix A gives a direct alternative for the second proof. For an invariant $\sigma$ with ergodic decomposition $\int\sigma_\theta\,d\kappa(\theta)$,
+\[
+ \underline{\dim}\,\sigma
+ =\mathop{\rm ess\,inf}_{\theta}\frac{h_{\sigma_\theta}(T)}{\log a}.
+\]
+Even a collection of low-entropy components of arbitrarily small positive weight can lower the essential infimum. Controlling the mean entropy alone therefore does not suffice. All statements about these components are understood almost everywhere with respect to the decomposition.
+
+\smallhead{Conventions}
+The $a$-adic partition at depth $n$ uses the half-open intervals of length $a^{-n}$ in $[0,1)$. Use the digit expansion given by these partitions, with terminating zeros at ambiguous points. These partitions generate the Borel sets. For a stationary finite-alphabet process $V$ write $V_1^n$ for its first $n$ symbols and $h(V)$ for its entropy rate. In particular the stationary digit process for $\nu$ has rate $h$.
+
+\smallhead{Input from the literature}
+A full-entropy joining here is an invariant joint law of countably many copies of $\nu$ for which the first $m$ coordinates have entropy $mh$ for every $m$. By [1, Theorem 1.8, p.~876], for each such joining the entropies of the successive partial sums on $\mathbb T$ are nondecreasing and converge to $\log a$. We show that the convergence is uniform over these joinings for the fixed marginal $\nu$.
+
+\newpage
+\heading{2}{A compact space of digit arrays}
+Let $\Sigma=\{0,\ldots,a-1\}^{\mathbb N}$ with the left shift, and $\pi(z)=\sum_{i\ge1}z_i a^{-i}\bmod1$. This is a continuous factor map to $(\mathbb T,T)$. Let $\widehat\nu$ denote the canonical digit law. Consider the compact array space with rows $X_i\in\Sigma$ and $Y_m\in\Sigma$ for $i,m\ge1$ and the simultaneous shift. Let $\mathcal K$ consist of the invariant probability laws satisfying, for each $i,m$,
+\begin{align*}
+ X_i&\sim\widehat\nu,\qquad
+ \pi(Y_m)=\sum_{i=1}^m\pi(X_i)\quad\text{almost surely on }\mathbb T,\\
+ h(A_m)&=mh,\qquad A_m=(X_1,\ldots,X_m).
+\end{align*}
+Here $A_m$ is read as a process with $m$ digits per time step. The marginal and support constraints are closed for weak convergence by continuity of $\pi$. The entropy $h(A_m)=\inf_n H((A_m)_1^n)/n$ is upper semicontinuous because the finite block probabilities are continuous. The upper bound $mh$ follows from the marginals. Equality therefore specifies a closed set. Thus $\mathcal K$ is compact, and independent inputs with canonical sum rows show it is nonempty.
+
+For any row, its $n$-digit prefix index modulo $a^n$ can differ from the canonical cell index of its image only by one unit, since the remaining tail after rescaling lies in $[0,1]$. In either direction there are at most two choices. For $m$ rows the resulting entropy discrepancy is bounded by $m\log 2$, uniformly in $n$. Hence projecting the input rows to the circle preserves their joint entropy rate. In particular their image law is a full-entropy joining. Conversely, canonical coding of the inputs and sums is Borel and intertwines $T$ with the shift, including at terminating expansions. It lifts every such joining into $\mathcal K$.
+
+\smallhead{The sign of semicontinuity}
+Write $P_n(z)$ for the integer prefix and $R_n(z)=\sum_{j\ge1}z_{n+j}a^{-j}$ for the remaining tail. The sum constraint gives
+\[
+ P_n(Y_m)-\sum_{i=1}^m P_n(X_i)\equiv\sum_{i=1}^m R_n(X_i)-R_n(Y_m)\pmod {a^n}.
+\]
+The right side is an integer in $[-1,m]$. Given the first $n$ symbols of $A_m$, there are at most $m+2$ possible output prefixes. Thus $h(A_m,Y_m)=mh$. By the chain rule,
+\[
+ h(Y_m)=mh-\inf_{n\ge1}\frac1n
+ H\big((A_m)_1^n\mid(Y_m)_1^n\big).
+\]
+The conditional block entropies are subadditive by the chain rule, dropping conditioning and stationarity, so their normalized limit is the stated infimum. Each finite conditional entropy is a difference of continuous finite entropies. Thus the displayed expression is lower semicontinuous on $\mathcal K$.
+
+\newpage
+\heading{3}{Uniformity and the product law}
+Let $t<1$. In $\mathcal K$ consider the relatively open sets
+\[
+ \mathcal O_m=\{\xi\in\mathcal K:h_\xi(Y_m)>t\log a\}.
+\]
+Projection of the $Y_m$ row preserves entropy for the same two-choice reason as for the inputs. The image is exactly the sum of the first $m$ circle coordinates. Theorem 1.8 of [1] gives both the nesting of the $\mathcal O_m$ and the covering property $\bigcup_m\mathcal O_m=\mathcal K$. Compactness and nesting give $\mathcal O_m=\mathcal K$ for all $m\ge m_0$, with a common $m_0$ for this $\nu,t$.
+
+\smallhead{Passage to ergodic components}
+Following [1, Lemma 2.1 and the proof of Theorem 1.8], decompose the invariant product law $\nu^{\otimes\mathbb N}$ into ergodic laws $\xi_\theta$. The projection of almost every component to each input is $\nu$, by extremality of $\nu$ among invariant laws. For each finite $m$, the component projections to the first $m$ inputs have entropy at most $mh$. The mean of these entropies is $mh$, by the entropy formula for ergodic decomposition on the finite product. Indeed projection preserves ergodicity and the barycenter of these projections is $\nu^{\otimes m}$. Hence equality holds almost everywhere. Countable intersection ensures these conclusions simultaneously for all $i,m$.
+
+Thus almost every $\xi_\theta$ is a full-entropy joining. Its canonical lift belongs to $\mathcal K$. The sum of the first $m$ entries under $\xi_\theta$ has an ergodic law, as a factor. The mixture of these output laws is $\nu^{*m}$ and so gives its ergodic decomposition, allowing repetitions. For every $m\ge m_0$ their normalized entropies are almost everywhere greater than $t$. Formula (30) and Theorem 9.1 of [1] yield $\underline{\dim}\,(\nu^{*m})\ge t$. Letting $t\uparrow1$ proves the theorem.\proofend
+
+\smallhead{Scope}
+The threshold is common to all full-entropy joinings with the prescribed marginals. This uniformity is what lets us pass to the essential infimum over ergodic components. It need not hold across different choices of the marginal, as Section 4 shows.
+
+\newpage
+\heading{4}{How far the uniformity extends}
+\smallhead{Varying the inputs along a fixed sequence}
+The same proof applies to a fixed sequence $(\nu_i)$ of ergodic invariant measures with $\inf_i h_{\nu_i}(T)>0$. Give row $i$ its prescribed marginal and replace $mh$ throughout by $\sum_{i=1}^m h_{\nu_i}(T)$. This quantity is still constant on the space of full-entropy joinings, and [1, Theorem 1.8] applies in precisely this generality. It follows that
+\[
+ \underline{\dim}\,(\nu_1*\cdots *\nu_m)\ \longrightarrow\ 1.
+\]
+The threshold $m_0$ may depend on the entire sequence and on $t$.
+
+\smallhead{An obstruction to a universal threshold}
+Even for identical inputs, fixing the entropy does not give a common threshold over all marginals. For $N\ge1$ form a digit process by alternating $N$ independent uniform base-$a$ digits with $N$ zeros, independently from period to period, and choose the phase uniformly from the $2N$ phases. The resulting circle law $\nu_N$ is invariant and ergodic. Indeed the shift cycles the phases and its $2N$th power is a Bernoulli block shift at each fixed phase. The entropy is $(\log a)/2$, since conditioning on the phase costs at most $\log(2N)$ in any block and half the digits in each complete period are free. Ambiguous expansions have probability zero.
+
+With probability $(2N)^{-m}>0$ all $m$ inputs start at the first free digit of a period. Their sum then lies in the compact set $E$ of all such sums modulo one. Before carrying, the sum of the $m$ period words has the form $a^N d$ with $0\le d\le m(a^N-1)$. Fixing the first $q$ period sums leaves a tail in $[0,ma^{-2Nq}]$. Thus for each $q\ge1$, at most $(m(a^N-1)+1)^q$ arcs of diameter at most $ma^{-2Nq}$ cover $E$. Since $\nu_N^{*m}(E)>0$, the Hausdorff covering bound gives
+\[
+ \underline{\dim}\,(\nu_N^{*m})\le
+ \frac{\log(m(a^N-1)+1)}{2N\log a}.
+\]
+For fixed $m$ the right side tends to $1/2$ as $N\to\infty$. Thus for any $t>1/2$ no threshold works simultaneously for all these laws.
+\newpage
+\heading{5}{An alternative proof by integer sums}
+\smallhead{Two routes to the same conclusion}
+Algom [2, Theorem 2.6, p.~8 of the preprint] states the convergence for $T$-invariant weakly mixing measures of positive lower Hausdorff dimension, citing [1]. In this case each finite product is ergodic. For general ergodic inputs, a set of components of very small positive weight can affect lower dimension. Sections 2--3 use uniformity to control the components simultaneously outside a null set. We now treat identical inputs directly without [1, Theorem 1.8] or any mixing assumption.
+
+The next lemma also underlies the proof for decimal suffixes in the companion manuscript [3]. We include the proof in arbitrary base so that neither manuscript depends on the other. We estimate the sum before conditioning on retention, as retention depends on the entire word and may change the conditional means.
+
+\smallhead{Related results on the line}
+Feng, Nguyen and Wang [4, Theorem 1.1] prove convergence of the Hausdorff dimensions of convolution powers to one for nontrivial equicontractive self-similar measures on $\mathbb R$. Rossi and Shmerkin [5, Corollary 3.6 of the preprint] obtain convergence in $L^\infty$ dimension for iterated convolutions on $\mathbb R$ under a common uniform perfectness condition. Here the input is an invariant law on the circle. We impose no uniform perfectness condition. The largest-atom estimate below applies after a restriction whose mass tends to one, and the conclusion for the original laws concerns lower Hausdorff dimension.
+
+
+\smallhead{Strategy}
+Let $\eta_n$ be the law of $\lfloor a^n x\rfloor$ under $\nu$. We will restrict each input to an event of probability tending to one. With sufficiently many independent inputs, the ordinary integer sum of their prefixes then has maximum point probability at most $a^{-sn}$, for any prescribed $s<1$. We use this estimate to bound the total mass of the heavy cells of the original sum law at each scale.
+
+\result{Lemma.}Fix $0<s<1$. For some integer $k\ge1$ and sets $G_n\subseteq\{0,\ldots,a^n-1\}$ with $u_n=\eta_n(G_n)>0$ and $u_n\to1$, the conditional laws $\mu_n=\eta_n(\cdot\mid G_n)$ satisfy
+\[
+ \max_{z\in\mathbb Z}\mu_n^{*k}(z)\le a^{-sn}
+\]
+for all large $n$. This convolution is on the integers. Both $k$ and the sets may depend on $\nu$ and $s$, but $k$ is independent of $n$.
+\newpage
+\heading{6}{Trimming by conditional variance}
+Take the stationary two-sided natural extension of the digit process, writing its digits as $B_i$ and the left shift as $\tau$. It is ergodic with rate $h$. Set $\mathcal D_j=\sigma(B_i:i\le j)$ and
+\[
+ Y=\sum_{i\ge1}a^{-i}B_i,\qquad Y_n=\sum_{i=1}^n a^{-i}B_i,\qquad
+ V=\Var(Y\mid\mathcal D_0).
+\]
+Then $a^n Y_n$ has law $\eta_n$. We first check $V>0$ almost surely. On $A=\{V=0\}$, $Y$ equals $\EE(Y\mid\mathcal D_0)$ almost surely. Thus $Y\circ\tau=aY-B_1$ agrees on $A$ with a $\mathcal D_1$-measurable variable. As $A\in\mathcal D_1$, $V\circ\tau=0$ there almost surely. Hence $A\subseteq\tau^{-1}A$ modulo null sets. Invariance of the measure forces equality modulo null sets and ergodicity forces probability zero or one.
+
+In the latter case the past determines $Y$. The integer $a^nY_n$ belongs to $[a^nY-1,a^nY]$, so the conditional entropy of the next $n$ digits is at most $\log 2$. On the other hand, writing $H_n=H(B_1^n)$,
+\[
+ H(B_1^n\mid\mathcal D_0)=\lim_{j\to\infty}(H_{j+n}-H_j)=nh .
+\]
+Use bounded martingale convergence of conditional probabilities, then the fact that the entropy increments decrease to $h$. This is a contradiction for large $n$.
+
+Choose $r>1/(1-s)$ and then $g$ with $s<g<1-1/r$. Choose $\epsilon>0$ so small that $\gamma=g-3\epsilon(g+0.05)>s$. Choose $v>0$ with $\PP(V<2v)<\epsilon/4$. Define
+\[
+ V_{j,n}=\Var\left(\sum_{i=j+1}^n a^{j-i} B_i\,\middle|\, B_1^j\right)
+ \qquad (0\le j<n).
+\]
+Keep the words having at most $\epsilon n$ positions $j$ with $V_{j,n}<v$, identifying words with their prefix integers. These give $G_n$. If $u_n=0$ at any of the finitely many exceptional indices, use the full set instead. Only positive-probability prefixes matter.
+
+To see $u_n\to1$, the fraction with $V\circ\tau^j<2v$ tends almost surely to $\PP(V<2v)$. Replacing the full past by the observed $j$ digits produces mean absolute error $e_j\to0$ by stationarity and bounded martingale convergence for the first two conditional moments given $B_{1-j}^0$. Truncating the tail adds at most $4a^{j-n}$ to this error since both tails are in $[0,1]$. Averaging in $j$ gives mean error $o(1)$. Consequently the fraction of positions where the absolute discrepancy reaches $v$ tends to zero in probability. This proves the assertion.
+
+\newpage
+\heading{7}{One step on the unconditioned product space}
+Choose a large integer $b$, put $T_0=a^b$, and take $k\ge T_0^2$ independent copies under the original law. Write $S$ for the sum of their $Y_n$ values, $\mathcal F_j$ for their first $j$ digits, and $S_j=\EE(S\mid\mathcal F_j)$. For $j+b\le n$ put
+\[
+ D=\frac{S_{j+b}-S_j}{\sqrt k\,a^{-j}}.
+\]
+Given $\mathcal F_j$ this is a sum of independent centered terms, each of range length at most $1/\sqrt k$. Indeed the prefix event is a product event. Each term is the change in the conditional mean of one normalized tail in $[0,1]$, divided by $\sqrt k$. Hence $\EE(e^{tD}\mid\mathcal F_j)\le e^{t^2/8}$ by Hoeffding's lemma.
+
+Call $j$ good if at least half of the copies have $V_{j,n}\ge v$. This is known at time $j$. After $b$ digits, the residual tail has range length at most $1/T_0$. Conditional total variance for each copy therefore gives
+\[
+ \Var(D\mid\mathcal F_j)\ge (v-T_0^{-2})/2\ge v/4
+\]
+at a good start, assuming $T_0^{-2}\le v/2$. The other terms are nonnegative.
+
+Suppress conditioning for a good start. For each summand $Z$ and its independent copy $Z'$, $|t(Z-Z')|\le1$ when $|t|\le T_0$. The bound $\cos x\le1-x^2/4$ on this range gives $|\EE e^{itZ}|^2\le 1-t^2\Var(Z)/2$. Multiplying yields $|\EE e^{itD}|\le e^{-vt^2/16}$. The nonnegative kernel, defined at $u=0$ by continuity with value $1$,
+\[
+ \left(\frac{\sin(T_0 u/2)}{T_0u/2}\right)^2
+ =\frac1{T_0}\int_{-T_0}^{T_0}(1-|t|/T_0)e^{itu}\,dt
+\]
+is bounded below by a positive constant for $|u|\le1/T_0$. Taking $u=D-y$ and integrating the Gaussian majorant gives $\sup_y\PP(|D-y|\le1/T_0)=O_v(T_0^{-1})$.
+
+For fixed $x$ put $z_j=(S_j-x)/(\sqrt k\,a^{-j})$ and $Q_j=e^{-|z_j|}$. Then
+\[
+ Q_{j+b}/Q_j\le \exp\{|D|-(T_0-1)|z_j+D|\}.
+\]
+Its conditional expectation is at most $2e^{1/8}$ at every start. At a good start, H\"older with $r$ and $r'=r/(r-1)$ gives the bound
+\[
+ (2e^{r^2/8})^{1/r}(C_v/T_0)^{1/r'}\le T_0^{-g}.
+\]
+Indeed partition $|z_j+D|$ into strips of width $1/T_0$ and sum the geometric bound using $r'(T_0-1)\ge T_0/2$. Choose $b$ so that both displayed estimates requiring large $T_0$ hold and $2e^{1/8}\le T_0^{0.05}$. Then fix $k=T_0^2$.
+
+\newpage
+\heading{8}{Sum over offsets, then return to the circle}
+Let $q_j=T_0^{-g}$ at good starts and $T_0^{0.05}$ otherwise. For each fixed residue $i\bmod b$, use the complete steps starting at $i,i+b,\ldots$ with $0\le i<b$. Write $j_*(i)$ for the final endpoint. For all large $n$ successive conditioning, using $Q_i\le1$ and predictability of each $q_j$, gives
+\[
+ \EE\left[ Q_{j_*(i)}\Big/\prod_{j\ {\rm used}}q_j\right]\le1.
+\]
+When all copies are retained, at most $2\epsilon n$ starts are bad by double counting. There are $n-b+1$ complete starts across all offsets. Hence for some offset the bad fraction is at most $3\epsilon$. The product there is at most $a^{-\gamma(n-2b)}$ since the covered length is at least $n-2b$. On $S=x$ we have $|S_j-x|\le k a^{-j}$ and $Q_j\ge e^{-\sqrt k}$. The sum of the $b$ nonnegative ratios thus exceeds or equals $e^{-\sqrt k}a^{\gamma(n-2b)}$ on this event with all copies retained. Its expectation is at most $b$. Taking $x=z/a^n$ and dividing by $u_n^k$ gives
+\[
+ \mu_n^{*k}(z)\le u_n^{-k}\, b e^{\sqrt k} a^{-\gamma(n-2b)}\le a^{-sn}.
+\]
+This proves the lemma without conditioning on the chosen offset.\proofend
+
+\smallhead{Heavy cells}
+Fix $0<t<s$ and $\sigma=\nu^{*k}$. Let $F_n$ be the union of the $a$-adic depth-$n$ cells of $\sigma$-mass at least $a^{-tn}$. They number at most $a^{tn}$. For a cell index $y$, the integer sum of the $k$ input prefix indices must be $y+a^n w-c$, where $w$ counts wraps around the circle and $c$ is the carry from the discarded fractional parts. Both lie in $\{0,\ldots,k-1\}$. With all inputs retained there are at most $k^2$ sum values per cell, and the conditional input law is a product. Thus
+\[
+ \sigma(F_n)\le k(1-u_n)+k^2a^{-(s-t)n}\longrightarrow0.
+\]
+Apply the nonergodic Shannon--McMillan--Breiman theorem to $\sigma$. It gives $-n^{-1}\log_a\sigma(I_n(x))$ converging almost surely to the normalized entropy of the ergodic component, where $I_n(x)$ contains $x$. A limit below $t$ implies eventual membership in $F_n$, a null event since $\sigma(\liminf F_n)\le\liminf_n\sigma(F_n)=0$. Hence $\underline{\dim}\,\sigma\ge t$ by [1, Theorem 9.1]. Let $t\uparrow s$. Lower dimension cannot decrease under further convolution by [1, Lemma 9.2]. Now let $s\uparrow1$ to prove the theorem.\proofend
+
+\smallhead{An alternative ending used in the formal proof}
+Given $0<t<1$, choose $t<s<1$ and take $k=k(s)$ from the lemma. For each fixed $m\ge k$, convolving the retained integer sum with $m-k$ further independent retained summands cannot increase its largest atom. For $\sigma_m=\nu^{*m}$ the same count of carries and wraps gives $\sigma_m(F_n)\le m(1-u_n)+m^2a^{-(s-t)n}$, where $F_n$ now uses $\sigma_m$. This tends to zero for each such $m$. Since $T$ is a homomorphism, $\sigma_m$ is invariant. By Appendix A, $\underline{\dim}\,\sigma_m\ge t$ for every $m\ge k$. The circle has dimension one, so letting $t\uparrow1$ proves the limit.
+\newpage
+\apphead{Appendix A\quad From cell masses to dimension}
+The following argument gives the direct ending of Section 8. We describe the weighting used in Lean. It applies even when the sum law is not ergodic. Write $I_n(x)$ for the half-open $a$-adic cell at depth $n$ containing $x$, and put
+\[
+ F_n(s)=\{x:\sigma(I_n(x))\ge a^{-sn}\}.
+\]
+\result{Lemma.}Let $\sigma$ be a $T$-invariant probability and $0<s<1$. If $\sigma(F_n(s))\to0$, then $\underline{\dim}\,\sigma\ge s$.
+
+\smallhead{From recurrence to a finite set of lengths}
+Fix $0<r<t<u<v<s$ and put $A=\limsup_n F_n(r)$. Suppose $\sigma(A)=p>0$. For each $i\ge0$, $T^i A\subseteq D:=\limsup_n F_n(t)$. Indeed, for $n>i$ the preimage of $I_{n-i}(T^ix)$ contains $I_n(x)$. Invariance gives the required lower bound since $a^{-rn}\ge a^{-t(n-i)}$ for all sufficiently large $n$ at fixed $i$.
+
+Choose $\delta>0$ with $\delta\log(2a)<(v-u)\log a$ and $b\ge2$ with $\sum_{\ell\ge b}a^{-(u-t)\ell}\le1/2$. For sufficiently large $L$ the set $B$ outside $\bigcup_{\ell=b}^L F_\ell(t)$ satisfies $\sigma(D\cap B)<p\delta/2$. For every $i$, $\sigma(A\cap T^{-i}B)\le\sigma(D\cap B)$. Summing over $0\le i<n$ and applying Markov's inequality shows that for each $n\ge1$ a subset of $A$ of mass at least $p/2$ has at most $\delta n$ such visits.
+
+\smallhead{Counting the prefixes of these points}
+For $b\le\ell\le L$ give each length-$\ell$ word with cell $I$ weight $a^{-(u-t)\ell}\sigma(I)$. On $F_\ell(t)$ this is at least $a^{-u\ell}$. Assign $1/(2a)$ to each single digit. The total weight is at most one by the choice of $b$. Stop when $j\le L$ digits remain and give each possible remainder weight $a^{-j}$. The weight of a parsing is the product of the weights of its pieces, including the remainder. Summed over all words and parsings of length $n$, this is at most one by induction on $n$. For $n\le L$ the total equals one. Otherwise sum over the first piece and apply induction to the rest.
+
+Read the length-$n$ prefix of each point in the subset above from the left. While more than $L$ digits remain, use an available long word in $F_\ell(t)$ if possible and otherwise one digit. Each single digit before stopping is a visit to $B$. There are at most $\delta n$ such visits, so the weight is at least $a^{-un}(2a)^{-\delta n-L}\ge a^{-vn}$ for large $n$. Hence at most $a^{vn}$ distinct prefixes suffice. Their total mass is at most $\sigma(F_n(s))+a^{-(s-v)n}$, contradicting the lower bound $p/2$.
+
+Thus $\sigma(A)=0$. Any Borel set of positive mass has a positive-mass subset on which $\sigma(I_n(x))<a^{-rn}$ for all $n$ beyond one common depth. An arc of length between $a^{-n-1}$ and $a^{-n}$ meets at most three depth-$n$ cells, so the restricted measure of every sufficiently short arc is bounded by a constant times its length to the power $r$. The Hausdorff covering definition gives dimension at least $r$. Let $r\uparrow s$.\proofend
+
+\newpage
+
+\apphead{References and research record}
+\small
+\refline{1}{E. Lindenstrauss, D. Meiri and Y. Peres, Entropy of convolutions on the circle. \textit{Annals of Mathematics} \textbf{149} (1999), 871--904. DOI \texttt{10.2307/121075}.}
+\refline{2}{A. Algom, A simultaneous version of Host's equidistribution theorem. \textit{Transactions of the American Mathematical Society} \textbf{373} (2020), 8439--8462. DOI \texttt{10.1090/tran/8173}. Theorem numbering refers to \arx{1904.12506}.}
+\refline{3}{J. Kim, Subexponential growth for decimal prime suffixes with zeros allowed. Companion manuscript (2026).}
+\refline{4}{D.-J. Feng, N. T. Nguyen and T. Wang, Convolutions of equicontractive self-similar measures on the line. \textit{Illinois Journal of Mathematics} \textbf{46} (2002), 1339--1351.}
+\refline{5}{E. Rossi and P. Shmerkin, On measures that improve $L^q$ dimension under convolution. \textit{Revista Matem\'atica Iberoamericana} \textbf{36} (2020), 2217--2236. DOI \texttt{10.4171/RMI/1198}. \arx{1812.05660}.}
+\normalsize
+
+\smallhead{Dependence on previous results}
+Sections 2--3 combine [1, Theorem 1.8] with compactness. Of the two endings in Section 8, the one using Appendix A derives the dimension estimate directly from stationarity and cell probabilities. We make no priority claim.
+
+\smallhead{Human contribution and use of AI}
+Jaesik Kim initiated the decimal suffix project, set its research and verification goals, gathered separate AI reviews and directed investigation of the resulting question. A Google Gemini review supplied by Kim identified the connection to question 2 of [1] and suggested another concentration argument. OpenAI ChatGPT and Codex, including AI agents, developed and checked the arguments, searched the literature, and wrote and revised the paper, Lean proofs and verification scripts. The example in Section 4 arose during an AI check. Separate AI sessions assessed anonymized versions of the two arguments. No independent human peer review is claimed.
+
+\smallhead{Reading the formal proof}
+In \leanid{CircleTheorem.lean}, \leanid{CircleTheorem.explicit_main} uses the quotient metric, finite measurable partitions and sums of $m+1$ independent samples at index $m$. The two isometric pieces in \leanid{CircleQuotient.dim_image} ensure every set dimension is at most one. The declaration \leanid{CircleTheorem.entropy_formula} identifies entropy in nats with the normalized digit rate times $\log a$.
+
+The proof uses Sections 5--8 with different trimming constants and a discrete Fourier kernel. The declaration \leanid{HeavyCells.stationary_lower} in \leanid{CodeDimension.lean} gives the bound in Appendix A for every $0<d<s$, hence at $s$ by passage to the limit. See \leanid{SmoothDimension.lean} for the final step. The proof via joinings in Sections 2--3 is partly formalized. Section 4 lies outside the verified statement.
+
+\smallhead{Availability}
+The source, verification scripts and build instructions accompany this draft. The text is licensed under CC BY 4.0 to the extent of the author's rights. The software is licensed under MIT.
+\end{document}

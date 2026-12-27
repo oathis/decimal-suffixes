@@ -1,0 +1,6 @@
+CRT (3, 7), flank=2, gap=1 {'flank_pairs': 10000, 'full_words': 100000, 'feasible_gaps': 32590, 'feasible_padded_gaps': 4546, 'surviving_endpoint_codes': 99953}
+CRT (7, 17), flank=1, gap=2 {'flank_pairs': 100, 'full_words': 10000, 'feasible_gaps': 10000, 'feasible_padded_gaps': 1000, 'surviving_endpoint_codes': 432020}
+Visits (3, 7, 11, 13, 17, 19, 23) {'words': 10000, 'initial_state_paths': 930000, 'terminal_tests': 700000, 'fixed_shift_budgets': 280000, 'terminal_hits': 552373, 'first_visits': 487180, 'unguarded_repeats': 33963, 'guarded_repeats': 31230, 'positive_divisibility_checks': 35324}
+Without the CRT cap, gaps 00 and 21 share a surviving code ((1, 1), (1, 4))
+Without the final-digit guard, the repeated word has value 0 [4, 6, 0, 0]
+PASS: finite checks and both negative controls
