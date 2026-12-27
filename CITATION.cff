@@ -4,7 +4,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/oathis/decimal-suffixes"
 title: "DecimalSuffixes — Lean proofs and verification programs"
-version: "1.0.0"
+version: "1.0.1"
 authors:
   - family-names: "Kim"
     given-names: "Jaesik"
@@ -22,12 +22,12 @@ keywords:
 preferred-citation:
   type: unpublished
   license: CC-BY-4.0
-  url: "https://github.com/oathis/decimal-suffixes/blob/v1.0.0/DecimalSuffixes-v1.0.0.pdf"
+  url: "https://github.com/oathis/decimal-suffixes/blob/v1.0.1/DecimalSuffixes-v1.0.1.pdf"
   title: "Counting decimal left-truncatable primes with zero digits allowed"
   authors:
     - family-names: "Kim"
       given-names: "Jaesik"
       orcid: "https://orcid.org/0009-0008-3220-5541"
-  version: "1.0.0"
-  filename: "DecimalSuffixes-v1.0.0.pdf"
-  notes: "Manuscript version 1.0.0, dated 27 December 2026."
+  version: "1.0.1"
+  filename: "DecimalSuffixes-v1.0.1.pdf"
+  notes: "Manuscript version 1.0.1, dated 27 December 2026."

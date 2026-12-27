@@ -20,13 +20,13 @@
 \setlength{\belowdisplayskip}{7pt}
 \setlength{\emergencystretch}{2em}
 \pagestyle{myheadings}
-\markright{\normalfont\small\sffamily\color{muted}DECIMAL PRIME SUFFIXES\quad / \quad VERSION 1.0.0}
+\markright{\normalfont\small\sffamily\color{muted}DECIMAL PRIME SUFFIXES\quad / \quad VERSION 1.0.1}
 \raggedbottom
 \newcommand*{\Researcher}{Jaesik Kim}
 \newcommand*{\ResearchID}{0009-0008-3220-5541}
 \newcommand*{\ORCIDURL}{https://orcid.org/\ResearchID}
 \newcommand*{\PaperTitle}{Counting decimal left-truncatable primes with zero digits allowed}
-\newcommand*{\PDFinfoFields}{/Author (\Researcher) /Title (\PaperTitle) /Subject (Number theory, manuscript v1.0.0)}
+\newcommand*{\PDFinfoFields}{/Author (\Researcher) /Title (\PaperTitle) /Subject (Number theory, manuscript v1.0.1)}
 \newcommand*{\ORCIDaction}{/Subtype /Link /Border [0 0 0] /A << /S /URI /URI (\ORCIDURL) >>}
 \newcommand*{\byline}{%
   \par\smallskip\noindent
@@ -45,7 +45,7 @@
 \newcommand{\plainref}[2]{\par\hangindent=2.3em\hangafter=1\noindent\makebox[2.3em][l]{\textcolor{accent}{\sffamily\bfseries[#1]}}#2\par}
 \begin{document}
 \thispagestyle{empty}
-{\sffamily\small\bfseries\color{accent}NUMBER THEORY\hfill VERSION 1.0.0\quad 27 DECEMBER 2026}
+{\sffamily\small\bfseries\color{accent}NUMBER THEORY\hfill VERSION 1.0.1\quad 27 DECEMBER 2026}
 \par\vspace{3pt}{\color{ink}\hrule height 1pt}\vspace{13pt}
 {\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
 Counting decimal left-truncatable\\primes with zero digits allowed\par}
@@ -98,17 +98,20 @@ proof of Theorem~1 keeps track of intermediate residues.
 
 \newpage
 \heading{2}{Prior work and contribution}
-\small\setlength{\baselineskip}{14.2pt}
+\small\setlength{\baselineskip}{13.9pt}
 \smallhead{Which integers are counted?}
-Angell and Godwin [1] studied the classical zero-free left truncations.
+Angell and Godwin [1] studied zero-free left truncations.
 G\'omez-P\'erez and Shparlinski [2, \S1] allow zeros and require a
-nonzero most significant digit. Their $P_{10}(n)$ equals $P(n)$ here.
-All references to specific statements of [2] concern \arx{1609.05950v1}.
-The estimate
-$\limsup_{n\to\infty}P(n)^{1/n}\approx2.25$ in [2, \S5] is heuristic. Section~5 below discusses the endpoint
-calculation in [2, \S3]. Martin-Delgado [3, \S\S III.C and IV] considers
-zeros in left concatenations and asks about infinitude. Deletion at
-arbitrary positions, as studied by Okwor [4], allows a different set of moves.
+nonzero leading digit. Their $P_{10}(n)$ equals $P(n)$ here.
+We refer throughout to \arx{1609.05950v1} of [2]. The estimate
+$\limsup P(n)^{1/n}\approx2.25$ in [2, \S5] is heuristic.
+Martin-Delgado [3, \S\S III.C and IV] asks about infinitude.
+Okwor [4] permits deletion at arbitrary positions.
+
+The primes themselves form OEIS A033664 [14]. Smith's PARI program
+reuses shorter suffixes, Heinz's Maple program inserts zeros, and
+Branicky's Python generator keeps zero-padded strings for extension
+while emitting only integers of the current length.
 
 \smallhead{What happens at a zero?}
 Kuperberg and Lal\'in [5, Definition~1.1] count a truncation only when
@@ -147,15 +150,15 @@ Negating the vertices and reversing the edges therefore gives
 $\Gamma_{10}(q)$ of [9], with the digit labels preserved.
 
 \smallhead{Contribution of this paper}
-We use this graph to bound a decimal count with repeated suffix values.
-The specific ingredients are a pointwise integer comparison of rows
-20 and 21, its propagation to all lengths, and a weighted count at width
-five that recovers the coefficient four. Section~5 adapts established
-sieve arguments [11--13] to explain the limitation of endpoint tests.
-Section~6 gives the verification details.
+We apply an established row-sum comparison [15, 16] to this graph.
+The calculation at $q=22\,309\,287$ certifies explicit integer inequalities
+for rows 20 and 21. At width five, separate weights for small primes
+give the coefficient four. Section~5 adapts sieve arguments [11--13]
+to explain the limitation of endpoint tests.
 
 \newpage
 \heading{3}{A sieve at every successive digit}
+\small\setlength{\baselineskip}{14.5pt}
 Set $q=3\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23=22\,309\,287$.
 Work in $\Z/q\Z$ and write $b=15\,616\,501$ for the inverse of ten,
 so $10b=7q+1$. For a suffix of width $m$ and value $s$, record the
@@ -174,12 +177,18 @@ classes define
  (Tf)(x)=\chi(x)\sum_{d=0}^{9} f\bigl(b(x+d)\bigr),\qquad
  F_0=\chi,\qquad F_{k+1}=TF_k .
 \]
-Thus $F_k(x)$ counts strings of $k$ further digits for which the
-starting state and each successive state are units. Once the value of
-a prime suffix exceeds $23$, all subsequent prime suffixes must
-be coprime to $q$. Since $b$ is a unit, the same holds for their
-normalized states. Hence the recurrence bounds the number of valid
-continuations from any such suffix.
+Thus $F_k(x)$ counts continuations of length $k$ for which the start
+and every subsequent state are units. Once a prime suffix exceeds
+$23$, every larger or equal prime suffix is coprime to $q$. The same
+holds for its normalized state since $b$ is a unit.
+
+On the units let $M_{xy}$ count the digits carrying $x$ to $y$.
+Then $F_k=M^k\one$ there. Digit zero preserves units, so every entry of
+$F_k$ on this set is positive. Bounds from successive row sums
+$F_{k+1}(x)/F_k(x)$ and their propagation are the one-step case of
+Liu [15, Theorem~3.1 and proof of Theorem~3.3]. See also Butler and
+Siegel [16, Corollary~2.4 and Lemma~4.3]. We give the short argument
+below. On nonunits both counts vanish and we use no ratios.
 
 \smallhead{The finite calculation}
 Use $D=10\,000$, $A=45\,397$, $B=45\,395$, $r=A/D$ and $s_0=B/D$.
@@ -212,12 +221,12 @@ test, but $1073=29\cdot37$.
 
 \newpage
 \heading{4}{From residue walks to prime suffixes}
-A small prime value such as $7$ may persist through arbitrarily many
-leading zeros. Its normalized state can fail the unit test. We retain
-small values separately and count a suffix by its width as well as its
-value.
+\small\setlength{\baselineskip}{13.9pt}
+Leading zeros can preserve a small prime such as $7$ at arbitrarily
+large widths. We keep track of both the width and the value.
 
 \smallhead{Two weights}
+
 For integers $m\ge1$ and $0\le s<10^m$, call $(m,s)$ valid if $s\bmod10^j$ is prime for
 $1\le j\le m$. Write $C_k(m,s)$ for the number of strings of $k$ digits
 that can be prepended to obtain a valid pair of width $m+k$. Leading
@@ -251,21 +260,28 @@ Enumeration below $10^5$ (Section~6) gives
  P(n)&4&11&45&148&417
 \end{array}
 \]
-Each integer in these five classes gives a unique valid width-five pair
-after padding on the left with zeros. Conversely, removing the padding recovers the integer, so there are $625$ such pairs.
-Exactly seven have value at most $23$, namely $2,3,5,7,13,17,23$.
-Thus their total weight, including the other $618$ pairs, is
+Left padding gives $625$ valid width-five pairs. Seven have value
+at most $23$, namely $2,3,5,7,13,17,23$. The total weight is
 $7\cdot6+618\cdot2=1278$.
 
 \textit{Proof of Theorem 1.}
-For $n\ge5$ partition by the last five digits. Counting every possible
-continuation, including ones with a leading zero, gives
+Padding each integer counted by $S(n)=\sum_{j=1}^{n}P(j)$ with
+leading zeros gives a bijection onto valid width-$n$ strings.
+For $n\ge5$, split by the last five digits. Invalid pairs contribute zero.
 \[
- P(n)\le\sum_{s=0}^{99\,999} C_{n-5}(5,s)
-     \le1278r^{n-5}\le4r^{n-1},
+ P(n)\le S(n)=\sum_{s=0}^{99\,999} C_{n-5}(5,s)
+ \le r^{n-5}\!\!\!\sum_{\substack{0\le s<10^5\\(5,s)\ {\rm valid}}}\!\! W(s)
+ =1278r^{n-5}\le4r^{n-1}.
 \]
-since $1278D^4<4A^4$. The first four columns of the table give the
-remaining cases and equality at one digit.\proofend
+Here $1278D^4<4A^4$. The table proves the remaining cases, with equality
+at one digit.\proofend
+
+\smallhead{Why the width matters}
+The induction in [2, proof of Theorem~3.1, v1], reused in Theorem~3.2,
+assumes the low $m$ digits count towards $P_g(m)$. Yet $103$ ends in
+$03$, counted by $S(2)$ but not by $P(2)$. Width alone cannot ensure
+that a padded value exceeds a fixed sieve threshold. The weights above
+handle this case. Section~5 discusses the separate endpoint calculation.
 
 \newpage
 \heading{5}{A limitation of endpoint tests}
@@ -374,7 +390,9 @@ runtime. The equality at one digit and \texttt{Block.endpoint\_barrier}
 (Proposition~2) use only the standard axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}. The proof of Proposition~2
 chooses shifts successively while preserving previous congruences.
-The asymptotic remarks and the comparison with [13] are informal.
+Lean uses the direct upper bound \texttt{LTP.P\_le5}. The identity
+for $S(n)$ in Section~4, the asymptotic remarks and the comparison with
+[13] are given on paper.
 The archive includes \texttt{Verify.ps1} and \texttt{Rebuild.py} for
 building the proof and running the C check. A separate command runs
 \texttt{check\_45397.py}. The file \texttt{verification.txt} records
@@ -398,7 +416,7 @@ Proofs and software under MIT.\par}
 
 \newpage
 {\sffamily\bfseries\LARGE\color{ink}References\par}\medskip
-\small\raggedright\setlength{\baselineskip}{14.0pt}
+\small\raggedright\setlength{\baselineskip}{13.0pt}\setlength{\parskip}{4pt}
 \setlength{\parskip}{8pt}
 \plainref{1}{I.~O. Angell and H.~J. Godwin.
 On truncatable primes. \textit{Mathematics of Computation}
@@ -461,4 +479,18 @@ Variants of the Selberg sieve, and bounded intervals containing many primes.
 Approximate formulas for some functions of prime numbers.
 \textit{Illinois Journal of Mathematics} \textbf{6} (1), 64--94 (1962).
 \doi{10.1215/ijm/1255631807}. See p.~70, Corollary~1, (3.30).}
+\plainref{14}{N.~J.~A. Sloane. Every suffix is prime.
+\textit{The On-Line Encyclopedia of Integer Sequences}, A033664.
+PARI program by H.~J. Smith (2008), Maple program by A.~P. Heinz and
+Python generator by M.~S. Branicky (2021).
+\texttt{https://oeis.org/A033664}.}
+
+\plainref{15}{S.-L. Liu. Bounds for the greatest characteristic root of
+a nonnegative matrix. \textit{Linear Algebra and its Applications}
+\textbf{239}, 151--160 (1996). \doi{10.1016/S0024-3795(96)90008-7}.}
+
+\plainref{16}{B.~K. Butler and P.~H. Siegel.
+Sharp bounds on the spectral radius of nonnegative matrices and digraphs.
+\textit{Linear Algebra and its Applications} \textbf{439}, 1468--1478 (2013).
+\doi{10.1016/j.laa.2013.04.029}.}
 \end{document}

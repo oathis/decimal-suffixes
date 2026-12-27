@@ -2,9 +2,9 @@
 
 **Jaesik Kim** · [ORCID 0009-0008-3220-5541](https://orcid.org/0009-0008-3220-5541)
 
-[Read the paper](DecimalSuffixes-v1.0.0.pdf) · [LaTeX source](DecimalSuffixes-v1.0.0.tex) · [한국어 해설](Guide-ko.md) · [Verification log](verification.txt) · [Releases](https://github.com/oathis/decimal-suffixes/releases)
+[Read the paper](DecimalSuffixes-v1.0.1.pdf) · [LaTeX source](DecimalSuffixes-v1.0.1.tex) · [한국어 해설](Guide-ko.md) · [Verification log](verification.txt) · [Releases](https://github.com/oathis/decimal-suffixes/releases)
 
-**Manuscript v1.0.0 · 27 December 2026**
+**Manuscript v1.0.1 · 27 December 2026**
 
 For every positive integer $n$, the number of $n$-digit decimal integers whose every nonempty suffix is prime satisfies
 
@@ -13,6 +13,8 @@ P(n) \le 4 \left(\frac{45397}{10000}\right)^{n-1}.
 $$
 
 The proof allows zeros and uses two compiled finite checks in Lean 4. Separate C and Python implementations reproduce the numerical checks. [Build instructions](#rebuild-prerequisites) and [trust assumptions](#what-the-lean-proof-trusts) are below.
+
+See [revision notes](CHANGES.md) for the literature attributions and the width-count identity. The [original preprint](https://doi.org/10.83249/ysz6-nk09) and the [original release](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.0) document the first version. The proof sources are unchanged. The fresh verification logs are in rebuild.txt and python-check.txt. The PowerShell log in verification.txt is retained from the first release.
 
 ## Statements
 
@@ -32,11 +34,11 @@ Jaesik Kim introduced the motivating example, chose to study zeros, set the rese
 
 For the result, cite the manuscript listed as the preferred work in [CITATION.cff](CITATION.cff).
 
-> Kim, Jaesik. Counting decimal left-truncatable primes with zero digits allowed. Manuscript, version 1.0.0, 27 December 2026.
+> Kim, Jaesik. Counting decimal left-truncatable primes with zero digits allowed. Manuscript, version 1.0.1, 27 December 2026.
 
 For the verification software, cite the package separately.
 
-> Kim, Jaesik. DecimalSuffixes — Lean proofs and verification programs. Version 1.0.0. Accompanying software.
+> Kim, Jaesik. DecimalSuffixes — Lean proofs and verification programs. Version 1.0.1. Accompanying software.
 
 The manuscript date identifies this revision. For the distribution record, see the [GitHub releases](https://github.com/oathis/decimal-suffixes/releases). This is a research manuscript without journal peer review.
 
@@ -115,7 +117,7 @@ Both differences are zero on nonunits. C prints minimizing residues. Python inde
 | `MathBridge`, `Main` | Mathlib `Nat.Prime`, `Finset.card`, the rational inequality and the sieve bounds |
 | `Greedy`, `ProductBound`, `Barrier` | A shift preserving prior exclusions, bounds on prime products and the endpoint theorem |
 
-Proposition 2, the equivalence with Mathlib's prime predicate and the induction lemma `LTP.F_bound_of_check` use only `propext`, `Classical.choice` and `Quot.sound`. Theorem 1 additionally depends on two compiler-backed facts via `native_decide` in `Sharp.lean` and `Finite.lean`. The compiler, generated code, native runtime and execution platform are trusted for these computations. Kernel replay does not remove these dependencies. The project contains no manual axioms, admitted goals or imported tables of computed answers. Exact reports appear in `verification.txt`. The asymptotic remarks, the conditional digit argument in Section 2, the analytic comparison in Section 5 and the literature comparisons are outside the Lean statements.
+Proposition 2, the equivalence with Mathlib's prime predicate and the induction lemma `LTP.F_bound_of_check` use only `propext`, `Classical.choice` and `Quot.sound`. Theorem 1 additionally depends on two compiler-backed facts via `native_decide` in `Sharp.lean` and `Finite.lean`. The compiler, generated code, native runtime and execution platform are trusted for these computations. Kernel replay does not remove these dependencies. The project contains no manual axioms, admitted goals or imported tables of computed answers. Exact reports appear in `verification.txt`. The new cumulative identity in Section 4, the asymptotic remarks, the conditional digit argument in Section 2, the analytic comparison in Section 5 and the literature comparisons are outside the Lean statements.
 
 ## Manuscript and integrity
 

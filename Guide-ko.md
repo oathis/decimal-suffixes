@@ -2,7 +2,7 @@
 
 **Jaesik Kim** · [ORCID 0009-0008-3220-5541](https://orcid.org/0009-0008-3220-5541)
 
-2026년 12월 27일 · 원고 버전 1.0.0
+2026년 12월 27일 · 원고 버전 1.0.1
 
 ## 무엇을 증명했나
 
@@ -59,7 +59,7 @@ $$
 
 ## 파일과 재실행
 
-- 영문 원고는 `DecimalSuffixes-v1.0.0.pdf`, 편집용 원문은 `DecimalSuffixes-v1.0.0.tex`다.
+- 영문 원고는 `DecimalSuffixes-v1.0.1.pdf`, 편집용 원문은 `DecimalSuffixes-v1.0.1.tex`다.
 - `verification.txt`는 빈 작업 폴더에서 13개 모듈을 빌드한 뒤 C 검산과 `leanchecker` 재검사까지 진행한 기록이다. 마지막 줄의 `PASS`가 전체 완료를 뜻한다.
 - `rebuild.txt`는 `Rebuild.py`로 재빌드와 재검사를 수행한 기록이다. `python-check.txt`는 별도 Python 정수 검산 결과다. `README.md`에 다른 컴퓨터에서 재현하는 방법과 버전이 있다.
 - Windows에서 압축을 푼 폴더와 나란히 `lean-4.37.1-windows`와 `mathlib4-4.37.1`이 준비돼 있으면, 압축을 푼 폴더에서 PowerShell로 아래 명령을 실행할 수 있다. 두 번째 명령은 NumPy를 설치한 Python으로 실행한다.
@@ -79,9 +79,16 @@ Jaesik Kim은 온라인에서 본 사례를 가져와 0을 허용하는 문제�
 
 수학적 결과를 인용할 때는 아래 원고 정보를 사용한다. 검증 소프트웨어를 별도로 인용하는 방법은 `README.md`에 있다. `CITATION.cff`는 원고를 우선 인용하도록 설정했다.
 
-> Kim, Jaesik. Counting decimal left-truncatable primes with zero digits allowed. Manuscript, version 1.0.0, 27 December 2026.
+> Kim, Jaesik. Counting decimal left-truncatable primes with zero digits allowed. Manuscript, version 1.0.1, 27 December 2026.
 
-원고에 적힌 날짜는 이번 버전을 만든 날이다. 이 파일에는 외부 저장소 게시일이나 DOI를 기재하지 않았다.
+[첫 공개 논문의 DOI](https://doi.org/10.83249/ysz6-nk09) · [1.0.0 최초 배포본](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.0)
+
+## 1.0.1에서 달라진 점
+
+- 2쪽에서 [OEIS A033664](https://oeis.org/A033664)의 Smith, Heinz, Branicky 생성법을 소개했다. 이 수열은 소수 자체를 나열하고 $P(n)$은 정확히 $n$자리인 항의 개수다.
+- 3쪽에서 행합 비교를 Liu(1996)와 Butler–Siegel(2013)의 기존 결과에 연결했다. 나머지가 모듈러스와 서로소일 때만 비율을 사용한다.
+- 4쪽에 $S(n)=\sum_{j=1}^nP(j)$를 명시했다. $103$의 끝 두 칸 $03$은 $S(2)$에 들어가며 $P(2)$에서는 제외된다. 관련 지적은 기존 논문 arXiv:1609.05950v1의 귀납 단계에 한정했다.
+- 6쪽에서 Lean이 직접 증명한 부등식과 원고에서 따로 보인 등식을 구분했다. 13개 Lean 소스는 변경하지 않았다. 이번 검증 기록은 rebuild.txt와 python-check.txt이며 verification.txt는 최초 배포 기록이다.
 
 ## 배포 조건
 
