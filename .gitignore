@@ -1,0 +1,16 @@
+.build-*/
+.lake/
+__pycache__/
+*.olean
+*.ilean
+*.dll
+*.exe
+*.dylib
+*.so
+*.aux
+*.log
+*.xdv
+*.synctex.gz
+*.zip
+CompactCheck
+page-*.png

@@ -1,0 +1,6 @@
+A 2 floor 37
+A 3 floor 258
+P(1..5) [4, 11, 45, 148, 417] weight 1278
+max F20, max F21 26007401939707 118061919331711
+minimum slacks on units 473072620360 1231065406517
+PASS

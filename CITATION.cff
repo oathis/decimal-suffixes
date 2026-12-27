@@ -1,0 +1,33 @@
+cff-version: "1.2.0"
+message: "Please cite the manuscript for the mathematical result. Cite the software separately when reusing the verification programs."
+type: software
+license: MIT
+repository-code: "https://github.com/oathis/decimal-suffixes"
+title: "DecimalSuffixes — Lean proofs and verification programs"
+version: "1.0.0"
+authors:
+  - family-names: "Kim"
+    given-names: "Jaesik"
+    orcid: "https://orcid.org/0009-0008-3220-5541"
+abstract: >-
+  Lean 4 proofs and C and Python programs accompanying a bound for the
+  number of n-digit decimal left-truncatable primes with zeros allowed.
+  The manuscript documents the two compiled checks and the roles of
+  the human author and AI tools.
+keywords:
+  - number theory
+  - left-truncatable primes
+  - computer-assisted proof
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  url: "https://github.com/oathis/decimal-suffixes/blob/v1.0.0/DecimalSuffixes-v1.0.0.pdf"
+  title: "Counting decimal left-truncatable primes with zero digits allowed"
+  authors:
+    - family-names: "Kim"
+      given-names: "Jaesik"
+      orcid: "https://orcid.org/0009-0008-3220-5541"
+  version: "1.0.0"
+  filename: "DecimalSuffixes-v1.0.0.pdf"
+  notes: "Manuscript version 1.0.0, dated 27 December 2026."

@@ -1,0 +1,87 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+[build] Defs
+[build] Checker
+[build] Counting
+[build] Residue
+[build] Sound
+[build] Reduction
+[build] MathBridge
+[build] Sharp
+'_private.Sharp.0.LTP.initial_counts' depends on axioms: [propext, initial_counts._native.native_decide.ax_1_1]
+'LTP.sharp_of_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ initial_counts._native.native_decide.ax_1_1]
+[build] Finite
+'LTP.checked' depends on axioms: [propext, checked._native.native_decide.ax_1_1]
+[build] Greedy
+[build] ProductBound
+[build] Barrier
+'Block.endpoint_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+[build] Main
+def LTP.decimalCount : ℕ → ℕ :=
+fun n => {x ∈ Finset.range (10 ^ n) | 10 ^ (n - 1) ≤ x ∧ ∀ (j : ℕ), 1 ≤ j → j ≤ n → Nat.Prime (x % 10 ^ j)}.card
+LTP.decimal_bound (n : ℕ) : ↑(decimalCount n) ≤ 4 * (45397 / 10000) ^ (n - 1)
+LTP.sharp_at_one : decimalCount 1 = 4
+LTP.sieve_bracket (k x : ℕ) (hk : 20 ≤ k) (hx : x < q) :
+  F k x * 45395 ≤ F (k + 1) x * 10000 ∧ F (k + 1) x * 10000 ≤ F k x * 45397
+def Block.Phi : ℕ → ℕ → ℕ :=
+fun Q U => Block.best (Block.hits Q U) Q
+def Block.hits : ℕ → ℕ → ℕ → ℕ :=
+fun Q U h => {d ∈ Finset.range U | (h + (d + 1)).Coprime Q}.card
+Block.endpoint_barrier (Q m : ℕ) (hQ : Q.Coprime 10) (hm : 1 ≤ m) : 6 ^ m + 1 ≤ Block.Phi Q (10 ^ m)
+'LTP.decimalCount_eq_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTP.F_bound_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTP.decimal_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked._native.native_decide.ax_1_1,
+ LTP.initial_counts._native.native_decide.ax_1_1✝]
+'LTP.sharp_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LTP.sieve_bracket' depends on axioms: [propext, Classical.choice, Quot.sound, checked._native.native_decide.ax_1_1]
+'Block.endpoint_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+P(0..5): 0 4 11 45 148 417
+Five-place weight: 1278
+Modulus: 22309287, units: 9123840
+k max(Fk) floor(2*(45397/10000)^k) slack
+ 0 1 2 1
+ 1 7 9 2
+ 2 37 41 4
+ 3 175 187 12
+ 4 798 849 51
+ 5 3616 3856 240
+ 6 16469 17506 1037
+ 7 74780 79473 4693
+ 8 339617 360783 21166
+ 9 1541270 1637850 96580
+10 6996995 7435352 438357
+11 31764037 33754267 1990230
+12 144206426 153234248 9027822
+13 654663483 695637519 40974036
+14 2971818276 3157985649 186167373
+15 13490349179 14336307453 845958274
+16 61239344930 65082534945 3843190015
+17 278001283467 295455183890 17453900423
+18 1262021837227 1341277898309 79256061082
+19 5729064320631 6088999274955 359934954324
+20 26007401939707 27642230008517 1634828068810
+21 118061919331711 (comparison row)
+On units: minimum slack, x, F20(x), F21(x)
+10000 F21 - 45395 F20: 473072620360, 10887203, 1649283628632, 7486970339437
+45397 F20 - 10000 F21: 1231065406517, 21191647, 1220031970961, 5538456032031
+On nonunits: both slacks are zero.
+PASS
+replaying Main
+replaying Barrier
+replaying ProductBound
+replaying Greedy
+replaying Finite
+replaying Sharp
+replaying MathBridge
+replaying Reduction
+replaying Sound
+replaying Residue
+replaying Counting
+replaying Checker
+replaying Defs
+Rebuild PASS

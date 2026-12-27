@@ -1,0 +1,464 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{26,54,79}
+\definecolor{accent}{RGB}{0,101,98}
+\definecolor{muted}{RGB}{73,88,103}
+\newcommand{\smallhead}[1]{\par\medskip\noindent{\color{accent}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\heading}[2]{\par\noindent{\color{ink}\sffamily\LARGE\bfseries #1\quad #2}\par\nobreak\medskip}
+\newcommand{\result}[1]{\par\smallskip\noindent{\color{accent}\sffamily\bfseries #1}\quad}
+\newcommand{\arx}[1]{\texttt{arXiv:#1}}
+\newcommand{\proofend}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\pp}{\mathcal{P}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\normalfont\small\sffamily\color{muted}DECIMAL PRIME SUFFIXES\quad / \quad VERSION 1.0.0}
+\raggedbottom
+\newcommand*{\Researcher}{Jaesik Kim}
+\newcommand*{\ResearchID}{0009-0008-3220-5541}
+\newcommand*{\ORCIDURL}{https://orcid.org/\ResearchID}
+\newcommand*{\PaperTitle}{Counting decimal left-truncatable primes with zero digits allowed}
+\newcommand*{\PDFinfoFields}{/Author (\Researcher) /Title (\PaperTitle) /Subject (Number theory, manuscript v1.0.0)}
+\newcommand*{\ORCIDaction}{/Subtype /Link /Border [0 0 0] /A << /S /URI /URI (\ORCIDURL) >>}
+\newcommand*{\byline}{%
+  \par\smallskip\noindent
+  {\sffamily\bfseries\color{ink}\Researcher}\quad
+  {\sffamily\small\color{accent}%
+   \ifdefined\XeTeXversion
+      \special{pdf:docinfo << \PDFinfoFields >>}%
+      \special{pdf:bann << \ORCIDaction >>}\ORCIDURL\special{pdf:eann}%
+   \else\ifdefined\pdfstartlink
+      \pdfinfo{\PDFinfoFields}%
+      \pdfstartlink user {\ORCIDaction}\ORCIDURL\pdfendlink
+   \else
+      \ORCIDURL
+   \fi\fi}\par}
+\newcommand{\doi}[1]{{\color{muted}\texttt{doi:#1}}}
+\newcommand{\plainref}[2]{\par\hangindent=2.3em\hangafter=1\noindent\makebox[2.3em][l]{\textcolor{accent}{\sffamily\bfseries[#1]}}#2\par}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{accent}NUMBER THEORY\hfill VERSION 1.0.0\quad 27 DECEMBER 2026}
+\par\vspace{3pt}{\color{ink}\hrule height 1pt}\vspace{13pt}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Counting decimal left-truncatable\\primes with zero digits allowed\par}
+\byline
+\smallskip
+
+\textbf{Abstract.}
+Let $P(n)$ count the $n$-digit positive integers whose nonempty decimal
+suffixes are all prime when read as integers. We prove
+$P(n)\le 4(4.5397)^{n-1}$ for every $n\ge1$. We test coprimality after
+each digit is prepended and compare two successive path counts at each
+of $22\,309\,287$ residues. Separate weights handle small primes that
+persist through strings of zeros. We also give a limitation of testing
+only block endpoints. The Lean~4 proof of the counting bound uses two
+compiled finite checks. C and Python programs reproduce the calculations.
+
+\smallhead{1\quad Definitions and results}
+For each positive integer $n$ put
+\[
+ \pp_n=\{x\in\Z:10^{n-1}\le x<10^n,\quad
+       x\bmod 10^j\text{ is prime for }1\le j\le n\}.
+\]
+Thus $P(n)=|\pp_n|$. For example, $103$ belongs to $\pp_3$ because
+the values of $3$, $03$ and $103$ are $3$, $3$ and $103$.
+Only the leading digit of the original integer must be nonzero.
+Thus $03$ can occur as a suffix, but it contributes no separate
+two-digit integer to $P(2)$.
+
+\result{Theorem 1.} For every positive integer $n$,
+\[
+ \boxed{\displaystyle P(n)\le 4\left(\frac{45397}{10000}\right)^{n-1}.}
+\]
+Since $P(1)=4$, the coefficient is best possible with this normalization.
+It follows that $\limsup_{n\to\infty}P(n)^{1/n}\le4.5397$.
+This improves the exponential base in the estimate $O(6^n)$ stated
+in [2, Theorem~3.2, preprint version]. The bound determines neither
+the optimal base nor whether there are infinitely many such primes [3].
+
+\result{Proposition 2.} For positive integers $Q,U$ define
+\[
+ \Phi(Q,U)=\max_{1\le h\le Q}
+   \#\{1\le u\le U:\gcd(h+u,Q)=1\}.
+\]
+If $\gcd(Q,10)=1$ and $m$ is a positive integer, then
+$\Phi(Q,10^m)\ge6^m+1$.
+
+Thus taking a maximum over all starting residues and testing only the
+last value of a block gives a per-digit factor greater than six. The
+proof of Theorem~1 keeps track of intermediate residues.
+
+\newpage
+\heading{2}{Prior work and contribution}
+\small\setlength{\baselineskip}{14.2pt}
+\smallhead{Which integers are counted?}
+Angell and Godwin [1] studied the classical zero-free left truncations.
+G\'omez-P\'erez and Shparlinski [2, \S1] allow zeros and require a
+nonzero most significant digit. Their $P_{10}(n)$ equals $P(n)$ here.
+All references to specific statements of [2] concern \arx{1609.05950v1}.
+The estimate
+$\limsup_{n\to\infty}P(n)^{1/n}\approx2.25$ in [2, \S5] is heuristic. Section~5 below discusses the endpoint
+calculation in [2, \S3]. Martin-Delgado [3, \S\S III.C and IV] considers
+zeros in left concatenations and asks about infinitude. Deletion at
+arbitrary positions, as studied by Okwor [4], allows a different set of moves.
+
+\smallhead{What happens at a zero?}
+Kuperberg and Lal\'in [5, Definition~1.1] count a truncation only when
+its first digit is nonzero. For $x\in\pp_n$ their number of prime
+truncations equals the number of nonzero digits of $x$. Each zero repeats a previous
+suffix value, and each nonzero digit strictly increases it. Their Theorem~1.13 assumes the
+generalized Riemann hypothesis and lets the base grow with the length
+fixed. In a fixed base $g$, their Expected Fact~4.2 proposes a threshold
+of order $n\log g/\log n$ for many prime truncations. This is a heuristic.
+
+Cazzani [6, Theorem~1 and Corollary~2] studies variance and almost-sure
+behavior for independent uniform digits. Such results leave room for
+exceptional families. The left truncations in the comparison of left
+and right counts in [7] exclude zero digits.
+
+For a direct link to [5], let $h$ be the maximum number of nonzero
+digits in $\pp_n$, or zero if the set is empty. If $h=o(n)$, then
+$1+P(n)\le\sum_{j=0}^{h}\binom{n}{j}9^j=\exp(o(n))$.
+Indeed, for $1\le h\le n/2$ the sum is at most
+$(h+1)(9en/h)^h$. Proving the hypothesis would therefore improve
+Theorem~1 to a subexponential bound.
+
+\smallhead{Relation to residue graphs}
+Dubickas [8] studies unavoidable divisors when digits are appended on
+the right. Stephan [9] uses a directed graph of units for right extensions,
+in particular in base seven. Odagiri [10] develops finite graph tests
+for rational floor sequences. The precise connection with
+[9, Definition~4.1] is as follows. Use the same modulus $q$ as in
+Section~3 and the full alphabet $0,\ldots,9$. For unit vertices $x,y$,
+our transition with label $d$ satisfies
+\[
+ y\equiv10^{-1}(x+d)\pmod q
+ \quad\Longleftrightarrow\quad -x\equiv10(-y)+d\pmod q .
+\]
+Negating the vertices and reversing the edges therefore gives
+$\Gamma_{10}(q)$ of [9], with the digit labels preserved.
+
+\smallhead{Contribution of this paper}
+We use this graph to bound a decimal count with repeated suffix values.
+The specific ingredients are a pointwise integer comparison of rows
+20 and 21, its propagation to all lengths, and a weighted count at width
+five that recovers the coefficient four. Section~5 adapts established
+sieve arguments [11--13] to explain the limitation of endpoint tests.
+Section~6 gives the verification details.
+
+\newpage
+\heading{3}{A sieve at every successive digit}
+Set $q=3\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23=22\,309\,287$.
+Work in $\Z/q\Z$ and write $b=15\,616\,501$ for the inverse of ten,
+so $10b=7q+1$. For a suffix of width $m$ and value $s$, record the
+state $x=sb^m\bmod q$. Prepending a digit $d$ sends $s$ to $s+10^md$
+and the state to
+\[
+             b^{m+1}(s+10^md)\equiv b(x+d)\pmod q .
+\]
+This rule includes $d=0$. The width then increases even though the
+integer value stays fixed.
+
+\smallhead{Counting admissible walks}
+Put $\chi(x)=\one_{\gcd(x,q)=1}$. On real-valued functions on the residue
+classes define
+\[
+ (Tf)(x)=\chi(x)\sum_{d=0}^{9} f\bigl(b(x+d)\bigr),\qquad
+ F_0=\chi,\qquad F_{k+1}=TF_k .
+\]
+Thus $F_k(x)$ counts strings of $k$ further digits for which the
+starting state and each successive state are units. Once the value of
+a prime suffix exceeds $23$, all subsequent prime suffixes must
+be coprime to $q$. Since $b$ is a unit, the same holds for their
+normalized states. Hence the recurrence bounds the number of valid
+continuations from any such suffix.
+
+\smallhead{The finite calculation}
+Use $D=10\,000$, $A=45\,397$, $B=45\,395$, $r=A/D$ and $s_0=B/D$.
+The programs described in Section~6 verify, for every residue $x$,
+\begin{align}
+ D^k F_k(x)&\le 2 A^k && (0\le k\le20),\label{initial}\\
+ B F_{20}(x)&\le D F_{21}(x)\le A F_{20}(x).\label{bracket}
+\end{align}
+The comparisons in (\ref{bracket}) use the same $x$ in all three terms.
+Separate maxima of two successive rows would be insufficient.
+
+\result{Lemma 3.} One has $F_k(x)\le2r^k$ for all $k\ge0$ and all $x$.
+For $k\ge20$, one also has $s_0 F_k(x)\le F_{k+1}(x)\le rF_k(x)$.
+
+\textit{Proof.} The operator $T$ is linear and preserves componentwise
+inequalities. Apply $T^{k-20}$ to (\ref{bracket}) and divide by $D$.
+Iteration of the upper comparison from row 20, using (\ref{initial}),
+proves the first assertion.\proofend
+
+For a unit $x$, the continuation using only zeros gives $F_{20}(x)\ge1$.
+Consequently $F_k(x)\ge s_0^{k-20} F_{20}(x)$ for $k\ge20$.
+For each such $x$,
+\[
+ 4.5395\le\liminf_{k\to\infty}F_k(x)^{1/k}\le
+ \limsup_{k\to\infty}F_k(x)^{1/k}\le4.5397 .
+\]
+This lower bound concerns walks alone. For example, starting with $73$,
+prepend $0$ and then $1$. Both $073$ and $1073$ pass the coprimality
+test, but $1073=29\cdot37$.
+
+\newpage
+\heading{4}{From residue walks to prime suffixes}
+A small prime value such as $7$ may persist through arbitrarily many
+leading zeros. Its normalized state can fail the unit test. We retain
+small values separately and count a suffix by its width as well as its
+value.
+
+\smallhead{Two weights}
+For integers $m\ge1$ and $0\le s<10^m$, call $(m,s)$ valid if $s\bmod10^j$ is prime for
+$1\le j\le m$. Write $C_k(m,s)$ for the number of strings of $k$ digits
+that can be prepended to obtain a valid pair of width $m+k$. Leading
+zeros are permitted throughout this auxiliary count. Invalid pairs
+have no valid continuations. The decomposition by the first digit
+prepended gives
+\[
+   C_{k+1}(m,s)=\sum_{d=0}^9 C_k(m+1,s+10^m d).
+\]
+Here $C_0(m,s)$ is the indicator of validity.
+Put $W(s)=6$ for $s\le23$ and $W(s)=2$ for $s>23$.
+
+\result{Lemma 4.} For every $m\ge3$, every $s<10^m$ with $s\ge0$,
+and every $k\ge0$, we have $C_k(m,s)\le W(s)r^k$.
+
+\textit{Proof.} We induct on $k$ simultaneously for all such $(m,s)$.
+At $k=0$ there is at most one continuation.
+If $s>23$, the comparison with $F_k(sb^m)$ from Section~3 and Lemma~3
+give the required bound at every depth. For $s\le23$, only the zero
+digit keeps the next value at most $23$. The induction hypothesis gives
+\[
+ C_{k+1}(m,s)\le (6+9\cdot2)r^k=24r^k\le6r^{k+1}.
+\]
+The last step uses $r\ge4$.\proofend
+
+\smallhead{Starting at width five}
+Enumeration below $10^5$ (Section~6) gives
+\[
+\begin{array}{c|rrrrr}
+ n&1&2&3&4&5\\ \hline
+ P(n)&4&11&45&148&417
+\end{array}
+\]
+Each integer in these five classes gives a unique valid width-five pair
+after padding on the left with zeros. Conversely, removing the padding recovers the integer, so there are $625$ such pairs.
+Exactly seven have value at most $23$, namely $2,3,5,7,13,17,23$.
+Thus their total weight, including the other $618$ pairs, is
+$7\cdot6+618\cdot2=1278$.
+
+\textit{Proof of Theorem 1.}
+For $n\ge5$ partition by the last five digits. Counting every possible
+continuation, including ones with a leading zero, gives
+\[
+ P(n)\le\sum_{s=0}^{99\,999} C_{n-5}(5,s)
+     \le1278r^{n-5}\le4r^{n-1},
+\]
+since $1278D^4<4A^4$. The first four columns of the table give the
+remaining cases and equality at one digit.\proofend
+
+\newpage
+\heading{5}{A limitation of endpoint tests}
+\small\setlength{\baselineskip}{13.7pt}
+For a block of $m$ digits prepended to a suffix of width $j$, the final
+value is $s+10^j z$ with $0\le z<10^m$. If $\gcd(Q,10)=1$, multiplying
+by the inverse of $10^j$ gives a consecutive interval modulo $Q$.
+A test of this endpoint alone, maximized over all starting residues,
+retains at most $\Phi(Q,10^m)$ positions, with equality for some shift.
+We adapt the averaging argument of [11, \S2] and the shifted greedy
+sieve of [12, p.~79].
+
+\smallhead{Averaging over the small primes}
+Put $K=6^m$ and let
+\[
+ A_m=10^m\prod_{\substack{p\le K+1\\p\ {\rm prime},\,p\nmid10}}
+                     \left(1-\frac1p\right).
+\]
+Average the shift uniformly modulo the product of these primes. By the
+Chinese remainder theorem each of the $10^m$ positions survives with
+probability $A_m/10^m$, so $A_m$ is the expected number of survivors. Direct rational multiplication gives
+$\lfloor A_2\rfloor=37$ and $\lfloor A_3\rfloor=258$.
+
+For $m\ge3$, $K\ge216$. Partition $(K+1,6K+1]$ into $K/6$ blocks
+of 30 integers. The first integer of block $j$ is $t_j=K+2+30j$,
+starting with $j=0$. Each block contains at most eight primes,
+since only eight residue classes modulo 30 are units. Its contribution
+to the new product is at least $(1-1/t_j)^8$. Bernoulli's inequality
+$(1-1/t_j)^{30}\ge(t_j-30)/t_j$ yields
+\[
+ \frac{A_{m+1}}{10 A_m}
+ \ge \left(\prod_{j=0}^{K/6-1}\frac{t_j-30}{t_j}\right)^{4/15}
+ =\left(\frac{K-28}{6K-28}\right)^{4/15}
+ \ge \left(\frac{188}{1268}\right)^{4/15}>\frac35.
+\]
+The last comparison is $188^4\,5^{15}>1268^4\,3^{15}$. Induction now
+gives $A_m>6^m$ for all $m\ge2$. Some translate therefore retains
+at least $K+1$ positions. For $m=1$ the seven integers
+$16,17,19,20,22,23,25$ in $[16,25]$ avoid both $3$ and $7$.
+
+\smallhead{Adding the remaining prime divisors of the modulus}
+Retain exactly $K+1$ of these positions. Each prime divisor $p>K+1$
+of $Q$ forbids at most $K+1$ translation classes modulo $p$.
+Choose an allowed class for each such prime. Combine these choices
+with the original small-prime translation classes by the Chinese
+remainder theorem. Reducing the resulting shift to a representative
+in $[1,Q]$ preserves coprimality to $Q$. This proves Proposition~2.\proofend
+
+\smallhead{Scope and an alternative estimate}
+We have $\Phi(21,10)=7$, since every ten consecutive integers
+contain at least three multiples of three. Thus the choice $Q=21$, $m=1$
+in [2, proof of Theorem~3.2, v1] gives seven in this particular maximum.
+Theorem~1 implies the stated $O(6^n)$ independently. Restricting the
+starting states or testing intermediate values changes the problem.
+
+Alternatively, put $L_m=\log(6^m+1)$ and let $\gamma$ be Euler's
+constant. Omitting the factors for 2 and 5 in [13, (3.30)] gives
+\[
+ \frac{A_m}{6^m}>
+ \frac{(5/2)(5/3)^m}{e^\gamma(L_m+1/L_m)} .
+\]
+At $m=3$ the right side exceeds $1.16$. It increases thereafter since
+$L_{m+1}<L_m+\log6<3L_m/2$ and $1/L_{m+1}<1/L_m$.
+The proof above is elementary.
+
+\newpage
+\heading{6}{Verification and contributions}
+\small\setlength{\baselineskip}{14.2pt}
+\smallhead{Finite calculations}
+Lean evaluates the ten summands of each transition directly.
+The C program slides a window. Moving from $x$ to $x+1$ drops
+$F_k(bx)$ and adds $F_k(bx+1)$ before applying the unit mask, since
+$10b\equiv1\pmod q$. Python processes the original digit positions in
+reverse order using shifts by $d10^i$. Both programs check the ranges
+of their fixed-width arithmetic. Neither supplies data to Lean.
+
+C and Python give $9\,123\,840$ units, maxima of $26\,007\,401\,939\,707$
+and $118\,061\,919\,331\,711$ for rows 20 and 21, and the minima below.
+The last column gives witnesses from C. Both differences vanish on
+nonunits.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrr}
+\hline
+Difference on units & Minimum & A minimizing residue\\ \hline
+$D F_{21}-B F_{20}$ & $473\,072\,620\,360$ & $10\,887\,203$\\
+$A F_{20}-D F_{21}$ & $1\,231\,065\,406\,517$ & $21\,191\,647$\\ \hline
+\end{tabular}
+\end{center}
+
+\smallhead{What Lean verifies}
+The Lean statement of Theorem~1 is \texttt{LTP.decimal\_bound}.
+It uses Mathlib's \texttt{Nat.Prime} and exact rationals.
+We used Lean~4.37.1 and Mathlib v4.37.1.
+Two facts rely on compiled evaluation via \texttt{native\_decide}.
+The check in \texttt{Finite.lean} establishes (\ref{initial}) and
+(\ref{bracket}). The check in \texttt{Sharp.lean} establishes the
+counts for lengths $0$ through $4$ (with $P(0)=0$) and the weight
+$1278$. The value $P(5)=417$, the count $625$ and the precise extrema
+above are supplementary C and Python results.
+
+The proof of \texttt{LTP.sieve\_bracket} uses the residue check alone
+among the two compiled facts. Replaying declarations with
+\texttt{leanchecker} retains these dependencies on the compiler and
+runtime. The equality at one digit and \texttt{Block.endpoint\_barrier}
+(Proposition~2) use only the standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The proof of Proposition~2
+chooses shifts successively while preserving previous congruences.
+The asymptotic remarks and the comparison with [13] are informal.
+The archive includes \texttt{Verify.ps1} and \texttt{Rebuild.py} for
+building the proof and running the C check. A separate command runs
+\texttt{check\_45397.py}. The file \texttt{verification.txt} records
+the theorem statements, dependencies and replay.
+
+\smallhead{Human contribution and use of artificial intelligence}
+Jaesik Kim brought the motivating example to the project,
+pursued the question with zeros allowed, chose the research and
+verification goals, coordinated local setup and requested a comparison
+with prior work. OpenAI's ChatGPT and Codex, including AI agents,
+conducted literature searches, developed the mathematical arguments
+and proofs, wrote the Lean, C and Python code, ran the computations,
+and drafted and revised the manuscript. The separate implementations
+provide computational cross-checks. The work has yet to undergo independent human review.
+
+\smallskip
+{\footnotesize\sffamily\color{muted}
+Manuscript \textcopyright\ 2026 Jaesik Kim. Licensed under CC BY 4.0.\\
+https://creativecommons.org/licenses/by/4.0/\quad
+Proofs and software under MIT.\par}
+
+\newpage
+{\sffamily\bfseries\LARGE\color{ink}References\par}\medskip
+\small\raggedright\setlength{\baselineskip}{14.0pt}
+\setlength{\parskip}{8pt}
+\plainref{1}{I.~O. Angell and H.~J. Godwin.
+On truncatable primes. \textit{Mathematics of Computation}
+\textbf{31} (137), 265--267 (1977).
+\doi{10.1090/S0025-5718-1977-0427213-2}.}
+
+\plainref{2}{D. G\'omez-P\'erez and I.~E. Shparlinski.
+Arithmetic properties of integers in chains and reflections of $g$-ary expansions.
+\textit{Experimental Mathematics} \textbf{27} (2), 184--192 (2018).
+\doi{10.1080/10586458.2016.1239146}. Version consulted for the
+statements and proof, \arx{1609.05950v1}.}
+
+\plainref{3}{M.~A. Martin-Delgado.
+Chiral prime concatenations. \arx{2009.12305} (2020).}
+
+\plainref{4}{D. Okwor.
+A computational study of base-$b$ deletable primes.
+Zenodo preprint (2026). \doi{10.5281/zenodo.20710617}.}
+
+\plainref{5}{V. Kuperberg and M. Lal\'in.
+Distributions of left prime truncations.
+\arx{2603.08451v2} (22 December 2026).}
+
+\plainref{6}{D. Cazzani.
+Variance and a strong law for prime suffixes in a fixed base.
+alphaXiv preprint (15 December 2026).\newline
+\texttt{https://www.alphaxiv.org/abs/2612.prime-suffix-variance-strong-law}}
+
+\plainref{7}{D. Cazzani.
+A single-crossing law for left and right truncatable primes.
+alphaXiv preprint (15 December 2026).\newline
+\texttt{https://www.alphaxiv.org/abs/2612.single-crossing-truncatable-primes}}
+
+\plainref{8}{A. Dubickas.
+Truncatable primes and unavoidable sets of divisors.
+\textit{Acta Mathematica Universitatis Ostraviensis}
+\textbf{14} (1), 21--25 (2006).}
+
+\plainref{9}{R. Stephan.
+On the composites among $[\xi 7^n]$.
+Preprint (15 August 2026).
+\doi{10.13140/RG.2.2.11044.03201}.}
+
+\plainref{10}{Y. Odagiri.
+Finite graph certificates for composite terms in rational floor sequences.
+Hexagon preprint \texttt{2611.01039v1} (2026).}
+
+\plainref{11}{D.~M. Gordon and G. Rodemich.
+Dense admissible sets. In J.~P. Buhler (ed.),
+\textit{Algorithmic Number Theory}, ANTS III,
+Lecture Notes in Computer Science \textbf{1423}, 216--225.
+Springer (1998). \doi{10.1007/BFb0054864}.}
+
+\plainref{12}{D.~H.~J. Polymath.
+Variants of the Selberg sieve, and bounded intervals containing many primes.
+\textit{Research in the Mathematical Sciences} \textbf{1}, article 12 (2014).
+\doi{10.1186/s40687-014-0012-7}. See also \arx{1407.4897}, \S10.2.2.}
+
+\plainref{13}{J.~B. Rosser and L. Schoenfeld.
+Approximate formulas for some functions of prime numbers.
+\textit{Illinois Journal of Mathematics} \textbf{6} (1), 64--94 (1962).
+\doi{10.1215/ijm/1255631807}. See p.~70, Corollary~1, (3.30).}
+\end{document}
