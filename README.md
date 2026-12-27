@@ -1,15 +1,19 @@
 # Decimal prime suffixes and convolution powers
 
+**English** · [한국어](README.ko.md)
+
 **Jaesik Kim** · [ORCID 0009-0008-3220-5541](https://orcid.org/0009-0008-3220-5541) · [Releases](https://github.com/oathis/decimal-suffixes/releases)
+
+[Earlier paper and verification files](#earlier-paper) · [RC1 release for both companion papers](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc1)
 
 ## Two companion preprints · RC1 · 28 December 2026
 
-| Paper | Manuscript | Lean 4 |
-| --- | --- | --- |
-| A. Subexponential growth for decimal prime suffixes with zeros allowed | [PDF](papers/DecimalSuffixes-Entropy-RC1.pdf) · [TeX](papers/DecimalSuffixes-Entropy-RC1.tex) | [SuffixTheorem](papers/checks/SuffixTheorem.lean) |
-| B. Lower dimension of convolution powers of invariant measures on the circle | [PDF](papers/ConvolutionPowers-RC1.pdf) · [TeX](papers/ConvolutionPowers-RC1.tex) | [CircleTheorem](papers/checks/CircleTheorem.lean) |
+| Paper | Manuscript | DOI | Lean 4 |
+| --- | --- | --- | --- |
+| A. [Subexponential growth for decimal prime suffixes with zeros allowed](https://www.alphaxiv.org/abs/2612.decimal-prime-suffixes-subexponential-growth) | [PDF](papers/DecimalSuffixes-Entropy-RC1.pdf) · [TeX](papers/DecimalSuffixes-Entropy-RC1.tex) | [10.83249/ky4s-2n45](https://doi.org/10.83249/ky4s-2n45) | [SuffixTheorem](papers/checks/SuffixTheorem.lean) |
+| B. [Lower dimension of convolution powers of invariant measures on the circle](https://www.alphaxiv.org/abs/2612.convolution-powers-invariant-measures-circle) | [PDF](papers/ConvolutionPowers-RC1.pdf) · [TeX](papers/ConvolutionPowers-RC1.tex) | [10.83249/9f3m-eq47](https://doi.org/10.83249/9f3m-eq47) | [CircleTheorem](papers/checks/CircleTheorem.lean) |
 
-**Paper A** counts the $n$-digit integers for which every nonempty decimal suffix is prime. For example, 103 qualifies because 03 has value 3. We prove $\log(1+P(n))=o(n)$. Infinitude remains open here. The paper also gives a spectral radius limit for nested finite sieves over sets of primes coprime to 10 with divergent reciprocal sum.
+**Paper A** studies the count $P(n)$ of $n$-digit integers for which every nonempty decimal suffix is prime. For example, 103 qualifies because 03 has value 3. We prove $\log(1+P(n))=o(n)$. Infinitude remains open here. The paper also gives a spectral radius limit for nested finite sieves over sets of primes coprime to 10 with divergent reciprocal sum.
 
 **Paper B** considers an ergodic invariant probability of positive entropy for multiplication by an integer $a \ge 2$ on the circle. The lower Hausdorff dimensions of its convolution powers tend to one. This addresses [Lindenstrauss, Meiri and Peres, Section 10, question 2](https://arxiv.org/pdf/math/9905213#page=30). The two papers share an estimate for sums of independent digit blocks.
 
@@ -17,11 +21,13 @@
 
 [Cite the two papers](papers/CITATIONS.bib) · [CC BY 4.0 for the manuscripts](papers/LICENSE-DOCS.md) · [MIT for the code](papers/LICENSE)
 
-## Earlier paper · Counting decimal left-truncatable primes with zero digits allowed
+## Earlier paper
 
-The remaining sections document the original finite bound and its verification programs in the repository root. The root citation file and DOI refer to this earlier paper. Its [v1.0.1 release](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.1) remains available.
+**Counting decimal left-truncatable primes with zero digits allowed**
 
-[Read the paper](DecimalSuffixes-v1.0.1.pdf) · [LaTeX source](DecimalSuffixes-v1.0.1.tex) · [한국어 해설](Guide-ko.md) · [Verification log](verification.txt) · [Releases](https://github.com/oathis/decimal-suffixes/releases)
+The remaining sections document the original finite bound and its verification programs in the repository root. The root [CITATION.cff](CITATION.cff) and DOI [10.83249/ysz6-nk09](https://doi.org/10.83249/ysz6-nk09) refer to this earlier paper. Its [v1.0.1 release](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.1) remains available.
+
+[Read the paper](DecimalSuffixes-v1.0.1.pdf) · [LaTeX source](DecimalSuffixes-v1.0.1.tex) · [Korean guide](Guide-ko.md) · [Verification log](verification.txt) · [Releases](https://github.com/oathis/decimal-suffixes/releases)
 
 **Manuscript v1.0.1 · 27 December 2026**
 
@@ -33,7 +39,7 @@ $$
 
 The proof allows zeros and uses two compiled finite checks in Lean 4. Separate C and Python implementations reproduce the numerical checks. [Build instructions](#rebuild-prerequisites) and [trust assumptions](#what-the-lean-proof-trusts) are below.
 
-See [revision notes](CHANGES.md) for the literature attributions and the width-count identity. The [original preprint](https://doi.org/10.83249/ysz6-nk09) and the [original release](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.0) document the first version. The proof sources are unchanged. The fresh verification logs are in rebuild.txt and python-check.txt. The PowerShell log in verification.txt is retained from the first release.
+See [revision notes](CHANGES.md) for the literature attributions and the width-count identity. The [preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.decimal-left-truncatable-primes-zero) and the [original release](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.0) document the publication history. The proof sources are unchanged. The fresh verification logs are in rebuild.txt and python-check.txt. The PowerShell log in verification.txt is retained from the first release.
 
 ## Statements
 
@@ -141,7 +147,3 @@ Proposition 2, the equivalence with Mathlib's prime predicate and the induction 
 ## Manuscript and integrity
 
 The LaTeX source is self-contained apart from standard packages `geometry`, `amsmath`, `amssymb` and `xcolor`. We built the PDF with Tectonic. For a local TeX installation, compile the source twice with XeLaTeX to resolve equation numbers. The root SHA256SUMS covers the root files except itself and the checksum list for the companion papers. Run the checks inside papers separately to verify its contents. They detect changes to the supplied files. A local checksum by itself establishes neither authorship nor priority.
-
----
-
-이 연구는 ‘이음’이라는 이름의 ChatGPT 어시스턴트와 함께 작업했다.
