@@ -1,0 +1,3 @@
+# Preserve checksummed source files and verification logs byte for byte.
+* -text
+*.pdf binary
