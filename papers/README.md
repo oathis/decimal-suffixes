@@ -1,19 +1,19 @@
 # Decimal prime suffixes and convolution powers
 
-**Jaesik Kim** · [ORCID 0009-0008-3220-5541](https://orcid.org/0009-0008-3220-5541) · RC1 · 28 December 2026
+**Jaesik Kim** · [ORCID 0009-0008-3220-5541](https://orcid.org/0009-0008-3220-5541) · RC2 · 28 December 2026
 
 Both main theorems have Lean 4 proofs. The two manuscripts share the smoothing argument described below. For citations use [CITATIONS.bib](CITATIONS.bib). The earlier finite matrix bound has its own publication record in the [main repository](https://github.com/oathis/decimal-suffixes).
 
 Read the opening theorem of each paper alongside the entry points below. The first appendix explains the entropy estimate that comes from choosing a path uniformly. The second proves the dimension bound directly from the masses of unusually probable cells. The appendices explain the proof strategies. They do not assert that every lemma, choice of constants or alternative argument in the main text has been checked in Lean.
 
-The self-contained TeX sources for [paper A](DecimalSuffixes-Entropy-RC1.tex) and [paper B](ConvolutionPowers-RC1.tex) can be compiled with Tectonic. Copy them to a separate directory before rebuilding the PDFs so that the verification directory keeps its original checksums.
+The self-contained TeX sources for [paper A](DecimalSuffixes-Entropy-RC2.tex) and [paper B](ConvolutionPowers-RC2.tex) can be compiled with Tectonic. Copy them to a separate directory before rebuilding the PDFs so that the verification directory keeps its original checksums.
 
 ## Main statements
 
 | Paper | Main result | First file to inspect |
 | --- | --- | --- |
-| A. [Subexponential growth for decimal prime suffixes with zeros allowed](DecimalSuffixes-Entropy-RC1.pdf) | The logarithmic count limit, exponential envelope for every positive ε, and spectral radius limit along every nested exhaustion. | [SuffixTheorem.lean](checks/SuffixTheorem.lean) |
-| B. [Lower dimension of convolution powers of invariant measures on the circle](ConvolutionPowers-RC1.pdf) | Lower Hausdorff dimension tends to one for an ergodic invariant law of positive Kolmogorov–Sinai entropy. | [CircleTheorem.lean](checks/CircleTheorem.lean) |
+| A. [Subexponential growth for decimal prime suffixes with zeros allowed](DecimalSuffixes-Entropy-RC2.pdf) | The logarithmic count limit, exponential envelope for every positive ε, and spectral radius limit along every nested exhaustion. | [SuffixTheorem.lean](checks/SuffixTheorem.lean) |
+| B. [Lower dimension of convolution powers of invariant measures on the circle](ConvolutionPowers-RC2.pdf) | Lower Hausdorff dimension tends to one for an ergodic invariant law of positive Kolmogorov–Sinai entropy. | [CircleTheorem.lean](checks/CircleTheorem.lean) |
 
 For a first audit, both files have an `explicit_main` theorem. The statements expand the central quantities using Lean and Mathlib objects. The shorter statements and proof routes below identify the definitions used in the rest of the supplement. The two proofs share the same smoothing construction.
 

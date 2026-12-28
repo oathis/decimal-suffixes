@@ -6,11 +6,11 @@
 
 | 프리프린트 | 주요 결과 | 자료 | Lean 4 |
 | --- | --- | --- | --- |
-| **A** · [0을 허용하는 십진 좌측절단소수 개수의 준지수적 성장](https://www.alphaxiv.org/abs/2612.decimal-prime-suffixes-subexponential-growth) | $\log(1+P(n))=o(n)$ | [PDF](papers/DecimalSuffixes-Entropy-RC1.pdf) · [TeX](papers/DecimalSuffixes-Entropy-RC1.tex) · [DOI](https://doi.org/10.83249/ky4s-2n45) | [SuffixTheorem](papers/checks/SuffixTheorem.lean#L21-L25) |
-| **B** · [원 위의 불변측도를 반복 합성곱할 때의 하우스도르프 하차원](https://www.alphaxiv.org/abs/2612.convolution-powers-invariant-measures-circle) | 약혼합을 가정하지 않아도 하우스도르프 하차원이 1로 수렴 | [PDF](papers/ConvolutionPowers-RC1.pdf) · [TeX](papers/ConvolutionPowers-RC1.tex) · [DOI](https://doi.org/10.83249/9f3m-eq47) | [CircleTheorem](papers/checks/CircleTheorem.lean#L23-L59) |
+| **A** · [0을 허용하는 십진 좌측절단소수 개수의 준지수적 성장](https://www.alphaxiv.org/abs/2612.decimal-prime-suffixes-subexponential-growth) | $\log(1+P(n))=o(n)$ | [PDF](papers/DecimalSuffixes-Entropy-RC2.pdf) · [TeX](papers/DecimalSuffixes-Entropy-RC2.tex) · [DOI](https://doi.org/10.83249/ky4s-2n45) | [SuffixTheorem](papers/checks/SuffixTheorem.lean#L21-L25) |
+| **B** · [원 위의 불변측도를 반복 합성곱할 때의 하우스도르프 하차원](https://www.alphaxiv.org/abs/2612.convolution-powers-invariant-measures-circle) | 약혼합을 가정하지 않아도 하우스도르프 하차원이 1로 수렴 | [PDF](papers/ConvolutionPowers-RC2.pdf) · [TeX](papers/ConvolutionPowers-RC2.tex) · [DOI](https://doi.org/10.83249/9f3m-eq47) | [CircleTheorem](papers/checks/CircleTheorem.lean#L23-L59) |
 | **첫 논문** · [0을 허용하는 십진 좌측절단소수의 개수 상한](https://www.alphaxiv.org/abs/2612.decimal-left-truncatable-primes-zero) | 모든 $n\ge 1$에 대해 $P(n)\le 4(4.5397)^{n-1}$ | [PDF](DecimalSuffixes-v1.0.1.pdf) · [TeX](DecimalSuffixes-v1.0.1.tex) · [DOI](https://doi.org/10.83249/ysz6-nk09) | [Main](Main.lean#L8-L12) |
 
-[논문 A와 B의 RC1 릴리스](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc1) · [첫 논문 v1.0.1 릴리스](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.1) · [형식 검증](#형식-검증) · [인용 방법](#인용-방법)
+[논문 A와 B의 RC2 릴리스](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc2) · [RC1 보관본](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc1) · [첫 논문 v1.0.1 릴리스](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.1) · [형식 검증](#형식-검증) · [인용 방법](#인용-방법)
 
 ## 세 논문이 이어지는 과정
 
@@ -32,7 +32,7 @@
 
 ## 저장소 구성
 
-- [`papers/`](papers/)에 논문 A와 B의 RC1 원고, [Lean 증명 모듈](papers/checks/), [증명 안내서](papers/README.md)와 검증 자료가 있다.
+- [`papers/`](papers/)에 논문 A와 B의 RC2 원고, [Lean 증명 모듈](papers/checks/), [증명 안내서](papers/README.md)와 검증 자료가 있다.
 - 최상위 폴더에는 첫 논문의 원고와 Lean 소스, [C](CompactCheck.c) 및 [Python](check_45397.py) 검증기, [Python](Rebuild.py) 및 [PowerShell](Verify.ps1) 빌드 스크립트가 있다.
 - [README.ko.md](README.ko.md)는 세 논문 전체를 안내한다. [Guide-ko.md](Guide-ko.md)는 첫 논문을 설명하는 한국어 해설서다.
 
@@ -98,7 +98,7 @@ $$
 2. **명제 2**는 `Barrier.lean`의 `Block.endpoint_barrier`이다. 양의 정수 $m$을 임의로 택하면 10과 서로소인 모든 양의 정수 $Q$에 대해 $\Phi(Q,10^m)\ge6^m+1$을 증명한다. 여기서 $\Phi(Q,U)$는 연속된 정수 $h+1,\ldots,h+U$ 중 $Q$와 서로소인 정수의 개수를 $1\le h\le Q$에 걸쳐 최대로 한 값이다. 이 명제는 블록의 끝점만 검사하고 최악의 경우를 택하는 특정 방법의 한계를 보여 준다.
 3. **체를 통과하는 경로 수**의 상한과 하한은 `LTP.sieve_bracket`에서 증명한다. $k\ge20$이면 각 상태 $0\le x<22309287$에서 $45395F_k(x)\le10000F_{k+1}(x)\le45397F_k(x)$가 성립한다. 이 경로에는 합성수도 포함되므로 왼쪽 부등식에서 실제 소수 개수의 하한을 얻을 수는 없다.
 
-이 논문은 조건을 만족하는 정수가 무한히 많은지, 그 개수의 실제 성장률이 얼마인지를 결정하지 않는다. [Gómez-Pérez와 Shparlinski의 공개본](https://arxiv.org/abs/1609.05950v1)과 비교할 때는 링크한 판본의 정리 3.2를 기준으로 삼았다. Stephan의 그래프와의 비교, 숫자 0을 처리하는 방식, 체를 이용한 논증의 출처는 제2절과 제5절에 설명했다. 이 논문은 해당 결과를 최초로 얻었다고 주장하지 않는다.
+이 논문은 조건을 만족하는 정수가 무한히 많은지, 그 개수의 실제 성장률이 얼마인지를 결정하지 않는다. [Gómez-Pérez와 Shparlinski의 공개본](https://arxiv.org/abs/1609.05950v1)과 비교할 때는 링크한 판본의 정리 3.2를 기준으로 삼았다. Stephan의 그래프와의 비교, 숫자 0을 처리하는 방식, 체를 이용한 논증의 출처는 제2절과 제5절에 설명했다.
 
 ### 연구 기여와 검토
 

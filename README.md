@@ -6,11 +6,11 @@
 
 | Preprint | Main result | Files | Lean 4 |
 | --- | --- | --- | --- |
-| **A** · [Subexponential growth for decimal prime suffixes with zeros allowed](https://www.alphaxiv.org/abs/2612.decimal-prime-suffixes-subexponential-growth) | $\log(1+P(n))=o(n)$ | [PDF](papers/DecimalSuffixes-Entropy-RC1.pdf) · [TeX](papers/DecimalSuffixes-Entropy-RC1.tex) · [DOI](https://doi.org/10.83249/ky4s-2n45) | [SuffixTheorem](papers/checks/SuffixTheorem.lean#L21-L25) |
-| **B** · [Lower dimension of convolution powers of invariant measures on the circle](https://www.alphaxiv.org/abs/2612.convolution-powers-invariant-measures-circle) | Lower Hausdorff dimension tends to 1 without assuming weak mixing | [PDF](papers/ConvolutionPowers-RC1.pdf) · [TeX](papers/ConvolutionPowers-RC1.tex) · [DOI](https://doi.org/10.83249/9f3m-eq47) | [CircleTheorem](papers/checks/CircleTheorem.lean#L23-L59) |
+| **A** · [Subexponential growth for decimal prime suffixes with zeros allowed](https://www.alphaxiv.org/abs/2612.decimal-prime-suffixes-subexponential-growth) | $\log(1+P(n))=o(n)$ | [PDF](papers/DecimalSuffixes-Entropy-RC2.pdf) · [TeX](papers/DecimalSuffixes-Entropy-RC2.tex) · [DOI](https://doi.org/10.83249/ky4s-2n45) | [SuffixTheorem](papers/checks/SuffixTheorem.lean#L21-L25) |
+| **B** · [Lower dimension of convolution powers of invariant measures on the circle](https://www.alphaxiv.org/abs/2612.convolution-powers-invariant-measures-circle) | Lower Hausdorff dimension tends to 1 without assuming weak mixing | [PDF](papers/ConvolutionPowers-RC2.pdf) · [TeX](papers/ConvolutionPowers-RC2.tex) · [DOI](https://doi.org/10.83249/9f3m-eq47) | [CircleTheorem](papers/checks/CircleTheorem.lean#L23-L59) |
 | **Earlier paper** · [Counting decimal left-truncatable primes with zero digits allowed](https://www.alphaxiv.org/abs/2612.decimal-left-truncatable-primes-zero) | $P(n)\le 4(4.5397)^{n-1}$ for $n\ge 1$ | [PDF](DecimalSuffixes-v1.0.1.pdf) · [TeX](DecimalSuffixes-v1.0.1.tex) · [DOI](https://doi.org/10.83249/ysz6-nk09) | [Main](Main.lean#L8-L12) |
 
-[RC1 release for A and B](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc1) · [Earlier release v1.0.1](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.1) · [Verification](#formal-verification) · [Citation](#citation)
+[RC2 release for A and B](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc2) · [RC1 archive](https://github.com/oathis/decimal-suffixes/releases/tag/suffixes-convolution-rc1) · [Earlier release v1.0.1](https://github.com/oathis/decimal-suffixes/releases/tag/v1.0.1) · [Verification](#formal-verification) · [Citation](#citation)
 
 ## How the papers connect
 
@@ -32,11 +32,11 @@ To reproduce **A and B**, follow the [setup instructions](papers/README.md#repro
 
 ## Repository layout
 
-- [`papers/`](papers/) contains both RC1 manuscripts, their [proof modules](papers/checks/), [proof guide](papers/README.md) and verification materials.
+- [`papers/`](papers/) contains both RC2 manuscripts, their [proof modules](papers/checks/), [proof guide](papers/README.md) and verification materials.
 - The root contains the earlier manuscript, Lean sources, [C](CompactCheck.c) and [Python](check_45397.py) checks, and [Python](Rebuild.py) and [PowerShell](Verify.ps1) build scripts.
 - [README.ko.md](README.ko.md) covers all three papers in Korean. [Guide-ko.md](Guide-ko.md) explains the earlier paper only.
 
-The [root checksum list](SHA256SUMS) covers every other file in the root. It also includes the hash of [`papers/SHA256SUMS`](papers/SHA256SUMS). Verify each list from its own directory. Use the list from the same revision as the files. The [post-release update](https://github.com/oathis/decimal-suffixes/commit/70efc9716d52fe0ec9a3a21666c71477ba25bcec) changed just two files in `papers/`. It added publication metadata to [CITATIONS.bib](papers/CITATIONS.bib) and updated the corresponding checksum.
+The [root checksum list](SHA256SUMS) covers every other file in the root. It also includes the hash of [`papers/SHA256SUMS`](papers/SHA256SUMS). Verify each list from its own directory. Use the list from the same revision as the files. The [metadata update after RC1](https://github.com/oathis/decimal-suffixes/commit/70efc9716d52fe0ec9a3a21666c71477ba25bcec) changed just two files in `papers/`. It added publication metadata to [CITATIONS.bib](papers/CITATIONS.bib) and updated the corresponding checksum.
 
 ## Citation
 
@@ -98,7 +98,7 @@ For positive integers $n$, $P(n)$ counts $10^{n-1}\le x<10^n$ with $x\bmod 10^j$
 2. **Proposition 2** in `Barrier.lean` is `Block.endpoint_barrier`. It proves $\Phi(Q,10^m)\ge6^m+1$ for every positive $m$ and every $Q$ coprime to 10. Here $\Phi(Q,U)$ is the maximum number of integers coprime to $Q$ among the consecutive integers $h+1,\ldots,h+U$, maximizing over $1\le h\le Q$. The proposition limits this specific worst-case endpoint test.
 3. **Sieve walks** are bounded by `LTP.sieve_bracket`. For $k\ge20$, $45395F_k(x)\le10000F_{k+1}(x)\le45397F_k(x)$ for each state $0\le x<22309287$. The walks include composites. The left inequality gives no lower bound on prime counts.
 
-The work does not settle infinitude or determine the true growth rate. The comparison with [Gómez-Pérez and Shparlinski](https://arxiv.org/abs/1609.05950v1) refers specifically to Theorem 3.2 in that public version. The comparison with Stephan's graph, the conventions for zero digits and the attribution of the sieve arguments are in Sections 2 and 5. The work makes no priority claim.
+The work does not settle infinitude or determine the true growth rate. The comparison with [Gómez-Pérez and Shparlinski](https://arxiv.org/abs/1609.05950v1) refers specifically to Theorem 3.2 in that public version. The comparison with Stephan's graph, the conventions for zero digits and the attribution of the sieve arguments are in Sections 2 and 5.
 
 ### Contributions and review
 
