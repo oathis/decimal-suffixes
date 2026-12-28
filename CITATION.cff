@@ -1,33 +1,30 @@
 cff-version: "1.2.0"
-message: "Please cite the manuscript for the mathematical result. Cite the software separately when reusing the verification programs."
+message: >-
+  Cite this software when reusing the proofs or verification programs and
+  specify the release or commit used. For a mathematical result, cite the
+  individual preprint using the DOI in the repository README.
 type: software
-license: MIT
-repository-code: "https://github.com/oathis/decimal-suffixes"
-title: "DecimalSuffixes — Lean proofs and verification programs"
-version: "1.0.1"
+title: "Decimal prime suffixes and convolution powers — Lean 4 proofs and verification programs"
 authors:
   - family-names: "Kim"
     given-names: "Jaesik"
     orcid: "https://orcid.org/0009-0008-3220-5541"
+repository-code: "https://github.com/oathis/decimal-suffixes"
+license: MIT
 abstract: >-
-  Lean 4 proofs and C and Python programs accompanying a bound for the
-  number of n-digit decimal left-truncatable primes with zeros allowed.
-  The manuscript documents the two compiled checks and the roles of
-  the human author and AI tools.
+  Lean 4 formalizations of an explicit bound and subexponential growth for
+  decimal prime suffix counts with zeros allowed, a spectral radius limit
+  for finite sieves, and a lower Hausdorff dimension limit for convolution
+  powers of invariant measures on the circle. The repository includes build
+  scripts, independent arithmetic checks in C and Python for the earlier
+  bound, and records of the assumptions used in the proofs.
 keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
   - number theory
   - left-truncatable primes
-  - computer-assisted proof
-  - Lean 4
-preferred-citation:
-  type: unpublished
-  license: CC-BY-4.0
-  url: "https://github.com/oathis/decimal-suffixes/blob/v1.0.1/DecimalSuffixes-v1.0.1.pdf"
-  title: "Counting decimal left-truncatable primes with zero digits allowed"
-  authors:
-    - family-names: "Kim"
-      given-names: "Jaesik"
-      orcid: "https://orcid.org/0009-0008-3220-5541"
-  version: "1.0.1"
-  filename: "DecimalSuffixes-v1.0.1.pdf"
-  notes: "Manuscript version 1.0.1, dated 27 December 2026."
+  - ergodic theory
+  - entropy
+  - convolution powers
+  - Hausdorff dimension
